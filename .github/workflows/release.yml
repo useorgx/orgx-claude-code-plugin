@@ -15,9 +15,14 @@ permissions:
   contents: write
   id-token: write
 
+concurrency:
+  group: npm-release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Validate requested release tag
         if: github.event_name == 'workflow_dispatch'
