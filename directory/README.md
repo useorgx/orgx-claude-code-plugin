@@ -2,9 +2,9 @@
 
 Use your OrgX account to check team priorities and link evidence to existing work. Connect the bundled OrgX server through native OAuth. Choose Read for reports. Attaching an output requires workspace write access.
 
-- `/orgx:status` with an initiative UUID shows progress, blockers and pending decisions.
-- `/orgx:brief` summarizes the last 30 days of decisions and evidence.
-- `/orgx:attach-output` with an existing work record and a durable HTTPS URL links that output for review after confirmation.
+- `/orgx-work-brief:status` with an initiative UUID shows progress, blockers and pending decisions.
+- `/orgx-work-brief:brief` summarizes the last 30 days of decisions and evidence.
+- `/orgx-work-brief:attach-output` with an existing work record and a durable HTTPS URL links that output for review after confirmation.
 
 ## Data handling
 
