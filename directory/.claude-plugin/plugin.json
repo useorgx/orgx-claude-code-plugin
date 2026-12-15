@@ -1,0 +1,10 @@
+{
+  "name": "orgx",
+  "version": "1.0.0",
+  "description": "Check initiative progress, review team priorities and attach evidence to existing OrgX work.",
+  "author": { "name": "OrgX", "email": "reviewers@useorgx.com", "url": "https://useorgx.com" },
+  "homepage": "https://useorgx.com",
+  "privacyPolicyUrl": "https://useorgx.com/privacy",
+  "icon": "./.claude-plugin/icon.png",
+  "license": "MIT"
+}
