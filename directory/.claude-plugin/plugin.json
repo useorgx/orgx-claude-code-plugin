@@ -1,10 +1,14 @@
 {
   "name": "orgx-work-brief",
-  "version": "1.0.0",
-  "description": "Check initiative progress, review team priorities and attach evidence to existing OrgX work.",
+  "displayName": "OrgX Work Brief",
+  "version": "1.1.0",
+  "description": "See what your AI agents finished, the proof attached and what needs your call, whichever AI tool did the work.",
   "author": { "name": "useorgx.com", "email": "reviewers@useorgx.com", "url": "https://useorgx.com" },
   "homepage": "https://useorgx.com",
+  "documentationUrl": "https://docs.useorgx.com/docs/api/mcp-protocol",
+  "supportUrl": "https://useorgx.com/support",
   "privacyPolicyUrl": "https://useorgx.com/privacy",
+  "termsOfServiceUrl": "https://useorgx.com/terms",
   "icon": "./.claude-plugin/icon.png",
   "license": "MIT"
 }
