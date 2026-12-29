@@ -28,7 +28,7 @@ You can type a command or, for everything except attaching, just ask. Claude sho
 ## What to expect
 
 - It works with tasks that already exist in OrgX. It does not create work or start agents.
-- If OrgX already holds a finish line for a task, Claude shows it and links you to OrgX to change it, rather than writing a second one.
+- Changing a finish line replaces the current list. Once you have signed one in OrgX, Claude cannot change it.
 - It shows work recorded in OrgX. Work your agents did elsewhere appears only if it was recorded there.
 - Attached proof is there for you to check. A link by itself does not mean the work is correct.
 - Claude does not approve or reject anything for you. You make those calls in OrgX.

@@ -10,10 +10,14 @@ Help the user write down what finished work must show, before the work starts.
 3. **Bring past decisions forward.** If the task belongs to an initiative, call `orgx_search` once with `type: "decision"`, its `initiative_id` and `status: "approved"`. Use only decisions that bear on this task, and name the one each criterion comes from.
 4. **Propose two to five criteria.** Each is one thing a reviewer can check by looking at the finished work, in under 240 characters. Describe the result, not the steps. Mark which came from the user, which from a past decision and which are your suggestion. Ask the user to change or confirm them.
 
-Then save, depending on what the task already has:
+After the user confirms the exact list, call `orgx_update_work` once with `type: "task"`, the task's `id` and `workspace_id`, a unique `idempotency_key`, and `fields.metadata.acceptance_criteria` holding every criterion. The list replaces the current one, so include any criterion that should stay and show the user what is being dropped. Send no other field. Then inspect the task again and report what was saved.
 
-- **`metadata.acceptance_criteria` has entries.** Those win over the description, so do not write a second list. Show them beside the user's changes. If a pending decision asks the user to agree or sign what done means for this task, give its link: they can type changes there. Otherwise link to the task so they can edit it in OrgX.
-- **It has none.** After the user confirms the exact text, call `orgx_update_work` once with `type: "task"`, the task's `id` and `workspace_id`, a unique `idempotency_key`, and `fields.description`. Send the whole existing description unchanged, followed by a blank line, `Acceptance criteria:` and one `- ` line for each criterion. This must be the last section, because OrgX reads everything after that heading as criteria. If the description already has such a section, replace only that section. Then inspect the task again and report what was saved.
+Do not save, and link to the task in OrgX instead, when:
+
+- the task's `metadata.aim.state` is `signed`, or OrgX says the owner signed the list. Say that it is already signed.
+- `orgx_update_work` does not accept `acceptance_criteria` on this connection. Do not put the list in another field.
+
+If a decision is still waiting for the user to sign what done means for this task, give its link. Never sign it for them.
 
 If work on the task has already started, say that the change may not reach the current run.
 

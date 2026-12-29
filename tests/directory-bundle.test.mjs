@@ -30,15 +30,16 @@ test("status finds work by name before reading progress", () => {
   assert.match(text, /Never pass a name as an ID/u);
 });
 
-test("defining done keeps the format OrgX reads and never overwrites existing criteria", () => {
+test("defining done replaces one list and leaves signed ones alone", () => {
   const text = skill("define-done");
-  assert.match(text, /`Acceptance criteria:` and one `- ` line/u);
-  assert.match(text, /Those win over the description, so do not write a second list/u);
-  assert.match(text, /Send the whole existing description unchanged/u);
+  assert.match(text, /`fields\.metadata\.acceptance_criteria`/u);
+  assert.match(text, /show the user what is being dropped/u);
+  assert.match(text, /`metadata\.aim\.state` is `signed`/u);
+  assert.match(text, /Never sign it for them/u);
   assert.match(text, /Do not start, launch, approve or complete any work/u);
 });
 
 test("writes wait for the user's confirmation", () => {
-  assert.match(skill("define-done"), /After the user confirms the exact text/u);
+  assert.match(skill("define-done"), /After the user confirms the exact list/u);
   assert.match(skill("save-rule"), /Ask for confirmation before saving/u);
 });
