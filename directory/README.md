@@ -18,7 +18,7 @@ OrgX is the organization they share. Your goals, decisions, standards and proof 
 - **Turn a goal into a plan, and agree what "done" means.** Both are saved before anyone starts.
 - **Put agents on it.** See the estimated cost, set a spending limit, then start.
 - **See the proof, not only the claim.** Look at what was delivered, what was checked and what is missing.
-- **Answer what needs you.** Each open decision comes with its context and a link to settle it.
+- **See what needs your decision.** Find out why work is waiting and open the decision in OrgX when a link is available.
 
 Claude, ChatGPT, Claude Code, Codex, Cursor and OpenClaw can all connect to the same OrgX workspace. How much each one records still differs, and picking up work across some pairs of tools is in beta.
 
@@ -63,7 +63,7 @@ Choose **Read** to look up work, check a plan and estimate costs. Choose **Opera
 
 **Already connected?** Your existing grant keeps its original access. To enable the new project tools, authorize OrgX again in Claude and review the permissions. Refreshing a token leaves access unchanged.
 
-### What changed in 1.2.2
+### What changed since 1.0.0
 
 The plugin uses the same server address as version 1.0.0. With fresh consent, it offers six additional tools. Read access adds plan validation, readiness checks and cost estimates. Operate adds saving plans, recording decisions and starting individual tasks. The tools you see depend on the permissions you grant. If you decline, you can still draft a plan or decision in chat.
 

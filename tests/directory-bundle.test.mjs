@@ -22,25 +22,32 @@ test("directory identity matches published v1.0.0, including its implicit displa
   assert.ok(manifest.description.length <= 200);
 });
 
-test("the directory listing includes the plugin guide, policy links and discovery keywords", () => {
+test("manifest links match live v1.0.0 and the guide retains user support and policy links", () => {
   const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
-  const repo = "https://github.com/useorgx/orgx-claude-code-plugin";
-  assert.equal(manifest.repository, repo);
-  assert.equal(manifest.documentationUrl, `${repo}/blob/codex/directory-bundle-dec15/directory/README.md`);
-  assert.equal(manifest.homepage, "https://useorgx.com");
-  assert.equal(manifest.license, "MIT");
-  for (const [field, path] of [
-    ["supportUrl", "support"],
-    ["privacyPolicyUrl", "privacy"],
-    ["termsOfServiceUrl", "terms"],
-  ]) {
-    assert.equal(manifest[field], `https://useorgx.com/${path}`);
-    assert.ok(read("README.md").includes(`](${manifest[field]})`), field);
+  const { author, homepage, privacyPolicyUrl, ...otherFields } = manifest;
+  assert.equal(homepage, "https://useorgx.com");
+  assert.equal(author.url, homepage);
+  assert.equal(privacyPolicyUrl, homepage + "/privacy");
+  assert.doesNotMatch(JSON.stringify(otherFields), /https?:\/\/|www\./iu);
+  const guide = read("README.md");
+  for (const path of ["support", "privacy", "terms"]) {
+    assert.ok(guide.includes(`](${homepage}/${path})`), path);
   }
+});
+
+test("the listing keeps its license and discovery keywords", () => {
+  const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
+  assert.equal(manifest.license, "MIT");
   assert.ok(Array.isArray(manifest.keywords));
   const tags = manifest.keywords.map(tag => tag.trim().toLowerCase());
   assert.ok(tags.includes("orgx") && tags.includes("agent handoffs"));
   assert.ok(!tags.includes("") && new Set(tags).size === tags.length);
+});
+
+test("directory skills contain no hard-coded web addresses", () => {
+  for (const name of readdirSync(resolve(bundle, "skills"))) {
+    assert.doesNotMatch(skill(name), /https?:\/\/|www\./iu, name);
+  }
 });
 
 test("Claude can load the read-only skills, and attaching stays user-invoked", () => {
