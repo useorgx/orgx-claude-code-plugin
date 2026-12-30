@@ -1,6 +1,6 @@
 ---
 name: start-work
-description: Put an OrgX agent on a task. See the estimated cost and set a spending limit before anything starts.
+description: Start a paid OrgX agent task after you confirm the estimate, spending limit and any action in another app, such as opening a pull request or sending a message.
 disable-model-invocation: true
 ---
 

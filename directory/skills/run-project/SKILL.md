@@ -1,6 +1,6 @@
 ---
 name: run-project
-description: Take one goal from plan to checked work in OrgX. Agree the finish line, see the cost, choose who does each task, then check what comes back.
+description: Plan a project in OrgX, agree on the finish line and check the results. Start paid agent tasks only after you confirm each task, spending limit and any action in another app.
 disable-model-invocation: true
 ---
 

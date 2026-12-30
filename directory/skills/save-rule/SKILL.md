@@ -1,6 +1,6 @@
 ---
 name: save-rule
-description: Correct an agent once and OrgX checks later agent work against it. Use when the user asks OrgX to remember a correction, or says a ruling should hold for future work too.
+description: Save or delete a workspace rule after the owner confirms. Use when a correction should guide future work across connected apps, or when the owner asks to remove it.
 ---
 
 Turn one correction into a rule that later work in the workspace is checked against.
