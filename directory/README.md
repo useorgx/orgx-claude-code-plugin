@@ -55,9 +55,9 @@ You can just ask, or type a command. Running a project, starting an agent and at
 
 ## Get started
 
-1. Add the plugin and connect OrgX.
+1. In Claude, add **Orgx Work Brief** and connect OrgX.
 2. Sign in, or create an account at [useorgx.com](https://useorgx.com). It's free for one active project, with no card.
-3. Ask Claude to plan your first goal.
+3. For a read-only first step, ask "What needs my attention in OrgX today?" If you're starting from scratch, ask Claude to plan your first goal.
 
 Choose Read to look things up. Choose Operate to save decisions, plans, rules and proof, and to start agents. Your own Claude can work on tasks on any plan. Agent runs use your OrgX budget, including any free credit.
 
@@ -75,4 +75,4 @@ When you attach proof, Claude explains the possible cost and asks you to confirm
 
 Claude sends tool arguments to https://mcp.useorgx.com/claude. These can include search words, workspace and record IDs, reporting periods, the decisions, plans, criteria, rules and task instructions you save or start, and the titles and links you choose to share. OrgX returns workspace records you are allowed to see, stores what you save and may record usage. When you start an agent, OrgX sends the task to the AI model provider that runs it. Share only what is meant for the workspace. The plugin contains no local scripts, hooks, file upload or automatic retry.
 
-[Documentation](https://docs.useorgx.com/docs/api/mcp-protocol) · [Privacy](https://useorgx.com/privacy) · [Terms](https://useorgx.com/terms) · [Support](https://useorgx.com/support)
+[Support](https://useorgx.com/support) · [Privacy](https://useorgx.com/privacy) · [Terms](https://useorgx.com/terms) · [MCP API reference](https://docs.useorgx.com/docs/api/mcp-protocol)

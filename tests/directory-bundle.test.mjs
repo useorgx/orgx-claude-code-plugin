@@ -22,6 +22,27 @@ test("directory identity matches published v1.0.0, including its implicit displa
   assert.ok(manifest.description.length <= 200);
 });
 
+test("the directory listing includes the plugin guide, policy links and discovery keywords", () => {
+  const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
+  const repo = "https://github.com/useorgx/orgx-claude-code-plugin";
+  assert.equal(manifest.repository, repo);
+  assert.equal(manifest.documentationUrl, `${repo}/blob/codex/directory-bundle-dec15/directory/README.md`);
+  assert.equal(manifest.homepage, "https://useorgx.com");
+  assert.equal(manifest.license, "MIT");
+  for (const [field, path] of [
+    ["supportUrl", "support"],
+    ["privacyPolicyUrl", "privacy"],
+    ["termsOfServiceUrl", "terms"],
+  ]) {
+    assert.equal(manifest[field], `https://useorgx.com/${path}`);
+    assert.ok(read("README.md").includes(`](${manifest[field]})`), field);
+  }
+  assert.ok(Array.isArray(manifest.keywords));
+  const tags = manifest.keywords.map(tag => tag.trim().toLowerCase());
+  assert.ok(tags.includes("orgx") && tags.includes("agent handoffs"));
+  assert.ok(!tags.includes("") && new Set(tags).size === tags.length);
+});
+
 test("Claude can load the read-only skills, and attaching stays user-invoked", () => {
   for (const name of ["brief", "status"]) {
     assert.doesNotMatch(skill(name), /disable-model-invocation/u, name);
