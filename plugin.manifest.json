@@ -1,7 +1,7 @@
 {
   "plugin_name": "@useorgx/claude-code-plugin",
   "version": "0.1.18",
-  "manifest_fingerprint": "sha256:ccf1d61f11c08da0b039908ed09247d1a288749beb656ec10b5b3f2bae07dfb1",
+  "manifest_fingerprint": "sha256:90013e13289d61aa4517c5320ad1691c884b85fb0ec047c4f2bb67928998ca14",
   "capabilities": [
     "commands:user-invoked",
     "mcp:remote-oauth",
@@ -19,7 +19,13 @@
     "orgx_inspect",
     "orgx_get_next_actions",
     "orgx_search",
-    "orgx_update_work"
+    "orgx_update_work",
+    "orgx_validate_initiative_plan",
+    "orgx_create_initiative_hierarchy",
+    "orgx_capture_decision",
+    "orgx_check_execution_readiness",
+    "orgx_estimate_agent_task",
+    "orgx_start_agent_task"
   ],
   "mcp_contract": {
     "family": "operation-v1",
@@ -57,5 +63,5 @@
       "expired": "reject_and_reauthenticate"
     }
   },
-  "notes": "Eight existing OrgX operations use native OAuth and current server authority. Explicit user-selected attachment requests may be stored privately with stable retry keys. One bounded Stop hook asks the current Claude runtime to retry only pending requests from this session; it has no network or credential access. No file discovery, automatic capture, new publication, local sidecar, or embedded credentials. Write grants remain required; attachment does not approve or complete work. Standard hosted MCP usage may be recorded. Separately, cross-review is off until the person turns it on in a repository. There, two hooks give the person's requests, the change made for them, and read access to that repository to the person's own installed Codex, and return its findings to Claude. Nothing from cross-review is sent to OrgX. This runtime change requires new directory review. The source package is unsigned."
+  "notes": "The planned claude-code profile supports up to 14 tools. Existing grants retain up to 8. Six additional tools for plans, decisions, readiness, estimates and paid agent starts require fresh OAuth consent. Existing scopes filter both sets. Root commands and hooks never start OrgX agents. Explicit user-selected attachment requests may be stored privately with stable retry keys. The bounded attachment Stop hook asks the current Claude runtime to retry only pending requests from this session. It has no network or credential access. The attachment helper has no file discovery, automatic capture, new publication, local sidecar, or embedded credentials. Write grants remain required. Attachment does not approve or complete work. Standard hosted MCP usage may be recorded. Separately, cross-review is off until the person turns it on in a repository. There, two hooks give the person's requests, the change made for them, and read access to that repository to the person's own installed Codex, and return its findings to Claude. Nothing from cross-review is sent to OrgX. This runtime change requires new directory review. The source package is unsigned."
 }
