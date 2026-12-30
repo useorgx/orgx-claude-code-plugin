@@ -8,9 +8,7 @@ OrgX is the organization they share. Your goals, decisions, standards and proof 
 
 **Change the AI. Keep the organization.**
 
-![An OrgX receipt for a sample project. The agent reports the work done. One requirement is marked met and one is not marked.](images/receipt.png)
-
-*An OrgX receipt, with sample data. The agent said "done". One requirement was never marked.*
+> **Sample receipt** · An agent reports that it fixed duplicate booking emails. The retry test passed. Two attempts produced one confirmation. The receipt shows one open question. What happens if the passenger cancels before the retry?
 
 ## What you can do
 
@@ -24,9 +22,7 @@ OrgX is the organization they share. Your goals, decisions, standards and proof 
 
 Claude, ChatGPT, Claude Code, Codex, Cursor and OpenClaw can all connect to the same OrgX workspace. How much each one records still differs, and picking up work across some pairs of tools is in beta.
 
-![An OrgX decision for a sample project, with a recommendation and what happens if it is approved or sent back.](images/decision.png)
-
-*A decision waiting for you, with sample data.*
+> **Sample decision** · Should we contact passengers who got duplicate confirmations? Guest services recommends reassuring them they have just one reservation. If you approve, the team drafts a note for review.
 
 ## Try asking
 
@@ -59,9 +55,9 @@ You can just ask, or type a command. Running a project, starting an agent and at
 
 ## Get started
 
-1. Add the plugin and connect OrgX.
+1. In Claude, add **Orgx Work Brief** and connect OrgX.
 2. Sign in, or create an account at [useorgx.com](https://useorgx.com). It's free for one active project, with no card.
-3. Ask Claude to plan your first goal.
+3. For a read-only first step, ask "What needs my attention in OrgX today?" If you're starting from scratch, ask Claude to plan your first goal.
 
 Choose Read to look things up. Choose Operate to save decisions, plans, rules and proof, and to start agents. Your own Claude can work on tasks on any plan. Agent runs use your OrgX budget, including any free credit.
 
@@ -75,6 +71,8 @@ Choose Read to look things up. Choose Operate to save decisions, plans, rules an
 
 ## Data handling
 
+When you attach proof, Claude explains the possible cost and asks you to confirm. After saving the link, OrgX may send the output's name, type, URL and linked work ID to a model provider for an automatic check. This check may incur costs.
+
 Claude sends tool arguments to https://mcp.useorgx.com/claude. These can include search words, workspace and record IDs, reporting periods, the decisions, plans, criteria, rules and task instructions you save or start, and the titles and links you choose to share. OrgX returns workspace records you are allowed to see, stores what you save and may record usage. When you start an agent, OrgX sends the task to the AI model provider that runs it. Share only what is meant for the workspace. The plugin contains no local scripts, hooks, file upload or automatic retry.
 
-[Documentation](https://docs.useorgx.com/docs/api/mcp-protocol) · [Privacy](https://useorgx.com/privacy) · [Terms](https://useorgx.com/terms) · [Support](https://useorgx.com/support)
+[Support](https://useorgx.com/support) · [Privacy](https://useorgx.com/privacy) · [Terms](https://useorgx.com/terms) · [MCP API reference](https://docs.useorgx.com/docs/api/mcp-protocol)

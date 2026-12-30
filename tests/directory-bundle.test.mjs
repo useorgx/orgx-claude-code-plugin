@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
@@ -21,6 +22,27 @@ test("directory identity matches published v1.0.0, including its implicit displa
   assert.ok(manifest.description.length <= 200);
 });
 
+test("the directory listing includes the plugin guide, policy links and discovery keywords", () => {
+  const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
+  const repo = "https://github.com/useorgx/orgx-claude-code-plugin";
+  assert.equal(manifest.repository, repo);
+  assert.equal(manifest.documentationUrl, `${repo}/blob/codex/directory-bundle-dec15/directory/README.md`);
+  assert.equal(manifest.homepage, "https://useorgx.com");
+  assert.equal(manifest.license, "MIT");
+  for (const [field, path] of [
+    ["supportUrl", "support"],
+    ["privacyPolicyUrl", "privacy"],
+    ["termsOfServiceUrl", "terms"],
+  ]) {
+    assert.equal(manifest[field], `https://useorgx.com/${path}`);
+    assert.ok(read("README.md").includes(`](${manifest[field]})`), field);
+  }
+  assert.ok(Array.isArray(manifest.keywords));
+  const tags = manifest.keywords.map(tag => tag.trim().toLowerCase());
+  assert.ok(tags.includes("orgx") && tags.includes("agent handoffs"));
+  assert.ok(!tags.includes("") && new Set(tags).size === tags.length);
+});
+
 test("Claude can load the read-only skills, and attaching stays user-invoked", () => {
   for (const name of ["brief", "status"]) {
     assert.doesNotMatch(skill(name), /disable-model-invocation/u, name);
@@ -29,6 +51,22 @@ test("Claude can load the read-only skills, and attaching stays user-invoked", (
   }
   assert.match(skill("attach-output"), /^disable-model-invocation: true$/mu);
   assert.match(skill("attach-output"), /ask for confirmation before writing/u);
+});
+
+test("attaching proof discloses model access and possible costs before confirmation", () => {
+  const [, frontmatter, body] = skill("attach-output").split(/^---$/mu);
+  const description = frontmatter.match(/^description: (.+)$/mu)?.[1] ?? "";
+  const confirmation = body.indexOf("ask for confirmation before writing");
+  assert.ok(confirmation >= 0 && confirmation < body.indexOf("orgx_update_work"));
+  const notice = body.slice(0, confirmation);
+  const docs = read("README.md").match(/^When you attach proof,.+$/mu)?.[0] ?? "";
+  for (const copy of [description, notice, docs]) {
+    assert.match(copy, /model provider/u);
+    assert.match(copy, /may incur costs/u);
+  }
+  for (const copy of [notice, docs]) {
+    assert.match(copy, /name, type, URL and linked work ID/u);
+  }
 });
 
 test("status finds work by name before reading progress", () => {
@@ -82,10 +120,25 @@ test("estimates nest the task ID and approved starts use a top-level task ID", (
   }
 });
 
-test("README pictures are in the bundle", () => {
-  for (const [, path] of read("README.md").matchAll(/!\[[^\]]+\]\(([^)]+)\)/gu)) {
-    assert.ok(readFileSync(resolve(bundle, path)).length > 0, path);
+test("directory updates keep the exact media set Claude serves from v1.0.0", () => {
+  // The directory reviews the directory/ subtree. Keep illustrations in docs/.
+  const icon = ".claude-plugin/icon.png";
+  assert.equal(JSON.parse(read(".claude-plugin/plugin.json")).icon, "./" + icon);
+  const assets = [];
+  for (const entry of readdirSync(bundle, { recursive: true, withFileTypes: true })) {
+    if (entry.isDirectory()) continue;
+    const file = resolve(entry.parentPath, entry.name);
+    assert.ok(entry.isFile(), file);
+    if (!/\.(?:md|json)$/iu.test(entry.name) && entry.name !== "LICENSE") {
+      assets.push(file);
+    } else if (entry.name.endsWith(".md")) {
+      assert.doesNotMatch(readFileSync(file, "utf8"), /!\[|<img\b|\.(?:png|jpe?g|gif|webp|svg|woff2?|otf|ttf)\b/iu, file);
+    }
   }
+  assert.deepEqual(assets, [resolve(bundle, icon)]);
+  // Live commit 13c4976. A deliberate change requires a fresh directory review.
+  assert.equal(createHash("sha256").update(readFileSync(assets[0])).digest("hex"),
+    "1b1d517f96bddc42f87d700d4600d4da80b7d58b337d6da163771b50a530ab04");
 });
 
 test("picking up work reads the record and never settles what is open", () => {
