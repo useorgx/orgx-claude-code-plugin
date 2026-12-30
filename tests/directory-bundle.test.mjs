@@ -9,39 +9,39 @@ const bundle = resolve(dirname(fileURLToPath(import.meta.url)), "..", "directory
 const read = (path) => readFileSync(resolve(bundle, path), "utf8");
 const skill = (name) => read(`skills/${name}/SKILL.md`);
 
-test("directory identity matches published v1.0.0, including its implicit display name", () => {
-  const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
-  assert.equal(manifest.name, "orgx-work-brief");
-  assert.equal(Object.hasOwn(manifest, "displayName"), false);
-  assert.deepEqual(manifest.author, {
-    name: "useorgx.com",
-    email: "reviewers@useorgx.com",
-    url: "https://useorgx.com",
+test("only the version changes from the published manifest at 13c4976", () => {
+  // Matching only the URL fields still left plugin.json flagged in v1.2.3.
+  const { version, ...listing } = JSON.parse(read(".claude-plugin/plugin.json"));
+  assert.match(version, /^\d+\.\d+\.\d+$/u);
+  assert.deepEqual(listing, {
+    name: "orgx-work-brief",
+    description: "Check initiative progress, review team priorities and attach evidence to existing OrgX work.",
+    author: {
+      name: "useorgx.com",
+      email: "reviewers@useorgx.com",
+      url: "https://useorgx.com",
+    },
+    homepage: "https://useorgx.com",
+    privacyPolicyUrl: "https://useorgx.com/privacy",
+    icon: "./.claude-plugin/icon.png",
+    license: "MIT",
   });
-  assert.match(manifest.description, /\bOrgX\b/u);
-  assert.ok(manifest.description.length <= 200);
 });
 
-test("manifest links match live v1.0.0 and the guide retains user support and policy links", () => {
-  const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
-  const { author, homepage, privacyPolicyUrl, ...otherFields } = manifest;
-  assert.equal(homepage, "https://useorgx.com");
-  assert.equal(author.url, homepage);
-  assert.equal(privacyPolicyUrl, homepage + "/privacy");
-  assert.doesNotMatch(JSON.stringify(otherFields), /https?:\/\/|www\./iu);
+test("the guide retains user support and policy links", () => {
+  const { homepage } = JSON.parse(read(".claude-plugin/plugin.json"));
   const guide = read("README.md");
   for (const path of ["support", "privacy", "terms"]) {
     assert.ok(guide.includes(`](${homepage}/${path})`), path);
   }
 });
 
-test("the listing keeps its license and discovery keywords", () => {
-  const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
-  assert.equal(manifest.license, "MIT");
-  assert.ok(Array.isArray(manifest.keywords));
-  const tags = manifest.keywords.map(tag => tag.trim().toLowerCase());
-  assert.ok(tags.includes("orgx") && tags.includes("agent handoffs"));
-  assert.ok(!tags.includes("") && new Set(tags).size === tags.length);
+test("the listing guide covers every shipped skill under the published plugin name", () => {
+  const { name } = JSON.parse(read(".claude-plugin/plugin.json"));
+  const guide = read("README.md");
+  for (const id of readdirSync(resolve(bundle, "skills"))) {
+    assert.ok(guide.includes(`/${name}:${id}`), id);
+  }
 });
 
 test("directory skills contain no hard-coded web addresses", () => {
