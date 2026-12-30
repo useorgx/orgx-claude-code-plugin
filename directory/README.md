@@ -30,19 +30,23 @@ Claude, ChatGPT, Claude Code, Codex, Cursor and OpenClaw can all connect to the 
 
 ## Try asking
 
-- "Pick up the launch work in OrgX. What did the last agent decide, and what's still open?"
-- "We're going with annual pricing. Save that decision in OrgX for the next agent."
-- "Plan our onboarding redesign in OrgX. Show me the plan before you save it."
-- "Before anyone starts the launch page, help me write down what done means."
-- "What did my agents finish this week, where is the proof, and what needs me?"
-- "Remember this in OrgX: never quote a price without linking the pricing page."
+Each of these uses several parts of OrgX in one request.
+
+- **Start a project:** "Take our onboarding redesign from goal to done in OrgX. Plan it, agree the finish line with me, then price the work."
+- **Run your day:** "Run my day in OrgX: what finished, what's stuck, what needs me, and which three tasks agents could start next."
+- **Switch tools:** "Pick up the launch work in OrgX where the last agent stopped. Do the next task and save the proof."
+- **Raise the bar:** "Check this week's finished work in OrgX against what we agreed. Turn my corrections into rules."
+- **Pass it on:** "We're going with annual pricing. Save that decision in OrgX for the next agent."
+- **Find more to hand over:** "Look at our open work in OrgX. What could agents take off my plate, and what would it cost?"
 
 ## Commands
 
-You can just ask, or type a command. Starting an agent and attaching proof run only when you type them.
+You can just ask, or type a command. Running a project, starting an agent and attaching proof run only when you type them.
 
 | Command | What you get |
 | --- | --- |
+| `/orgx-work-brief:run-project` | One goal taken from plan to checked work, with your yes before anything is saved or started |
+| `/orgx-work-brief:next-moves` | The three most useful things to do in OrgX now, ready to start |
 | `/orgx-work-brief:pick-up` | Where another agent or tool left off, and the next step |
 | `/orgx-work-brief:save-decision` | A decision from this chat, saved for the next agent |
 | `/orgx-work-brief:plan-goal` | A goal turned into a saved plan |

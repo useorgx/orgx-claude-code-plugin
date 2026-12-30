@@ -87,3 +87,18 @@ test("a decision is confirmed before it is saved, and saving does not approve it
 test("the listing says where work across tools is still in beta", () => {
   assert.match(read("README.md"), /picking up work across some pairs of tools is in beta/u);
 });
+
+test("running a project is typed by the user, and prices work before starting it", () => {
+  const text = skill("run-project");
+  assert.match(text, /^disable-model-invocation: true$/mu);
+  assert.ok(text.indexOf("orgx_estimate_agent_task") < text.indexOf("orgx_start_agent_task"));
+  assert.match(text, /Start nothing the user did not name/u);
+  assert.doesNotMatch(text, /orgx_(?:launch_initiative|retry_work|resume_work)/u);
+});
+
+test("next moves only suggests, and never pushes paid work", () => {
+  const text = skill("next-moves");
+  assert.match(text, /changes nothing and starts nothing/u);
+  assert.match(text, /Do not suggest paid agent work when/u);
+  assert.doesNotMatch(text, /orgx_(?:start_agent_task|update_work|capture_decision)/u);
+});
