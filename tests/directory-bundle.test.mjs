@@ -9,30 +9,26 @@ const bundle = resolve(dirname(fileURLToPath(import.meta.url)), "..", "directory
 const read = (path) => readFileSync(resolve(bundle, path), "utf8");
 const skill = (name) => read(`skills/${name}/SKILL.md`);
 
-test("only the version changes from the published manifest at 13c4976", () => {
-  // Matching only the URL fields still left plugin.json flagged in v1.2.3.
-  const { version, ...listing } = JSON.parse(read(".claude-plugin/plugin.json"));
+test("the manifest keeps the published identity and holds no links", () => {
+  // Every release changes the version, so the directory rereads this file. It
+  // refused v1.2.4 for the links here, although they matched the live version.
+  const source = read(".claude-plugin/plugin.json");
+  const { version, ...listing } = JSON.parse(source);
   assert.match(version, /^\d+\.\d+\.\d+$/u);
   assert.deepEqual(listing, {
     name: "orgx-work-brief",
     description: "Check initiative progress, review team priorities and attach evidence to existing OrgX work.",
-    author: {
-      name: "useorgx.com",
-      email: "reviewers@useorgx.com",
-      url: "https://useorgx.com",
-    },
-    homepage: "https://useorgx.com",
-    privacyPolicyUrl: "https://useorgx.com/privacy",
+    author: { name: "useorgx.com" },
     icon: "./.claude-plugin/icon.png",
     license: "MIT",
   });
+  assert.doesNotMatch(source, /:\/\/|www\.|@/u);
 });
 
-test("the guide retains user support and policy links", () => {
-  const { homepage } = JSON.parse(read(".claude-plugin/plugin.json"));
+test("the guide carries the support and policy links the manifest leaves out", () => {
   const guide = read("README.md");
-  for (const path of ["support", "privacy", "terms"]) {
-    assert.ok(guide.includes(`](${homepage}/${path})`), path);
+  for (const path of ["", "/support", "/privacy", "/terms"]) {
+    assert.ok(guide.includes(`](https://useorgx.com${path})`), path);
   }
 });
 
