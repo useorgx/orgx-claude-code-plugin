@@ -8,10 +8,16 @@ const bundle = resolve(dirname(fileURLToPath(import.meta.url)), "..", "directory
 const read = (path) => readFileSync(resolve(bundle, path), "utf8");
 const skill = (name) => read(`skills/${name}/SKILL.md`);
 
-test("directory listing keeps its permanent id and shows the OrgX name", () => {
+test("directory identity matches published v1.0.0, including its implicit display name", () => {
   const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
   assert.equal(manifest.name, "orgx-work-brief");
-  assert.equal(manifest.displayName, "OrgX");
+  assert.equal(Object.hasOwn(manifest, "displayName"), false);
+  assert.deepEqual(manifest.author, {
+    name: "useorgx.com",
+    email: "reviewers@useorgx.com",
+    url: "https://useorgx.com",
+  });
+  assert.match(manifest.description, /\bOrgX\b/u);
   assert.ok(manifest.description.length <= 200);
 });
 
@@ -63,6 +69,17 @@ test("starting paid work is typed by the user, estimated, capped and confirmed",
   assert.ok(text.indexOf("orgx_estimate_agent_task") < text.indexOf("orgx_start_agent_task"));
   assert.ok(text.indexOf("Ask for a clear yes") < text.indexOf("orgx_start_agent_task"));
   assert.match(text, /`max_cost_usd` set to the limit they agreed/u);
+});
+
+test("estimates nest the task ID and approved starts use a top-level task ID", () => {
+  for (const name of ["start-work", "run-project"]) {
+    const text = skill(name);
+    const estimate = text.split("\n").find((line) => line.includes("orgx_estimate_agent_task"));
+    const example = estimate?.match(/`(\{.*?\})`/u)?.[1];
+    assert.ok(example, name);
+    assert.deepEqual(JSON.parse(example), { task: { task_id: "<task UUID>" } }, name);
+    assert.match(text, /orgx_start_agent_task` once with (?:the|its) top-level `task_id`/u, name);
+  }
 });
 
 test("README pictures are in the bundle", () => {

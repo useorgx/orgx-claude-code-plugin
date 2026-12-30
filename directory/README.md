@@ -63,7 +63,7 @@ You can just ask, or type a command. Running a project, starting an agent and at
 2. Sign in, or create an account at [useorgx.com](https://useorgx.com). It's free for one active project, with no card.
 3. Ask Claude to plan your first goal.
 
-Choose Read to look things up. Choose Operate to save decisions, plans, rules and proof, and to start agents. Your own Claude can work on tasks on any plan. Having OrgX run agents for you needs a paid plan, and that work uses your OrgX budget.
+Choose Read to look things up. Choose Operate to save decisions, plans, rules and proof, and to start agents. Your own Claude can work on tasks on any plan. Agent runs use your OrgX budget, including any free credit.
 
 ## You stay in control
 
