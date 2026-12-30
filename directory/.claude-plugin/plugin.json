@@ -2,7 +2,7 @@
   "name": "orgx-work-brief",
   "displayName": "OrgX",
   "version": "1.2.0",
-  "description": "Stop checking everything your AI agents hand you. Plan a goal, say what done means, put agents on it and see the proof. OrgX brings you the calls that need you.",
+  "description": "Stop checking everything your AI agents hand you. OrgX gives Claude, ChatGPT, Codex and Cursor the same goals, decisions and standards, so your organization carries on from one to the next.",
   "author": { "name": "useorgx.com", "email": "reviewers@useorgx.com", "url": "https://useorgx.com" },
   "homepage": "https://useorgx.com",
   "documentationUrl": "https://docs.useorgx.com/docs/api/mcp-protocol",

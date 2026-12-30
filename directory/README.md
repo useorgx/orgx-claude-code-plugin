@@ -2,7 +2,11 @@
 
 **Stop checking everything your AI agents hand you.**
 
-Agents say "done". Then you read all of it, find what's missing and explain the same thing again next week. OrgX learns what your team accepts, checks agent work against it and brings you the calls that need you.
+Agents say "done". Then you read all of it, find what's missing and explain it again to the next one. Claude knows one part of your company, ChatGPT another, Codex a third. The only thing connecting them is you.
+
+OrgX is the organization they share. Your goals, decisions, standards and proof live in one place, so work can move between people, agents, models and tools and still be the same work.
+
+**Change the AI. Keep the organization.**
 
 ![An OrgX receipt for a sample project. The agent reports the work done. One requirement is marked met and one is not marked.](images/receipt.png)
 
@@ -10,14 +14,15 @@ Agents say "done". Then you read all of it, find what's missing and explain the 
 
 ## What you can do
 
-- **Turn a goal into a plan.** Claude drafts the workstreams and tasks with you and saves them in OrgX.
-- **Say what "done" means first.** Agree a few things finished work must show, building on decisions you already made.
+- **Pick up where another agent stopped.** Start from the goal, what was decided and what is still open.
+- **Pass on what you decide here.** Save a decision from this chat so the next agent can find it, in whichever tool it runs.
+- **Teach it once.** Save a correction as a rule, and OrgX checks later agent work against it, whichever model did it.
+- **Turn a goal into a plan, and agree what "done" means.** Both are saved before anyone starts.
 - **Put agents on it.** See the estimated cost, set a spending limit, then start.
-- **Correct it once.** Save a correction as a rule, and OrgX checks later agent work against it.
 - **See the proof, not only the claim.** Look at what was delivered, what was checked and what is missing.
-- **Answer only what needs you.** Each open decision comes with its context and a link to settle it.
+- **Answer what needs you.** Each open decision comes with its context and a link to settle it.
 
-Work recorded from Claude, ChatGPT and coding agents such as Claude Code and Codex lands in the same place, so you don't start over when you switch tools.
+Claude, ChatGPT, Claude Code, Codex, Cursor and OpenClaw can all connect to the same OrgX workspace. How much each one records still differs, and picking up work across some pairs of tools is in beta.
 
 ![An OrgX decision for a sample project, with a recommendation and what happens if it is approved or sent back.](images/decision.png)
 
@@ -25,6 +30,8 @@ Work recorded from Claude, ChatGPT and coding agents such as Claude Code and Cod
 
 ## Try asking
 
+- "Pick up the launch work in OrgX. What did the last agent decide, and what's still open?"
+- "We're going with annual pricing. Save that decision in OrgX for the next agent."
 - "Plan our onboarding redesign in OrgX. Show me the plan before you save it."
 - "Before anyone starts the launch page, help me write down what done means."
 - "What did my agents finish this week, where is the proof, and what needs me?"
@@ -36,6 +43,8 @@ You can just ask, or type a command. Starting an agent and attaching proof run o
 
 | Command | What you get |
 | --- | --- |
+| `/orgx-work-brief:pick-up` | Where another agent or tool left off, and the next step |
+| `/orgx-work-brief:save-decision` | A decision from this chat, saved for the next agent |
 | `/orgx-work-brief:plan-goal` | A goal turned into a saved plan |
 | `/orgx-work-brief:define-done` | A finish line agreed before the work starts |
 | `/orgx-work-brief:start-work` | An agent on one task, inside a limit you set |
@@ -50,7 +59,7 @@ You can just ask, or type a command. Starting an agent and attaching proof run o
 2. Sign in, or create an account at [useorgx.com](https://useorgx.com). It's free for one active project, with no card.
 3. Ask Claude to plan your first goal.
 
-Choose Read to look things up. Choose Operate to save plans, rules and proof, and to start agents. Your own Claude can work on tasks on any plan. Having OrgX run agents for you needs a paid plan, and that work uses your OrgX budget.
+Choose Read to look things up. Choose Operate to save decisions, plans, rules and proof, and to start agents. Your own Claude can work on tasks on any plan. Having OrgX run agents for you needs a paid plan, and that work uses your OrgX budget.
 
 ## You stay in control
 
@@ -62,6 +71,6 @@ Choose Read to look things up. Choose Operate to save plans, rules and proof, an
 
 ## Data handling
 
-Claude sends tool arguments to https://mcp.useorgx.com/claude. These can include search words, workspace and record IDs, reporting periods, the plans, criteria, rules and task instructions you save or start, and the titles and links you choose to share. OrgX returns workspace records you are allowed to see, stores what you save and may record usage. When you start an agent, OrgX sends the task to the AI model provider that runs it. Share only what is meant for the workspace. The plugin contains no local scripts, hooks, file upload or automatic retry.
+Claude sends tool arguments to https://mcp.useorgx.com/claude. These can include search words, workspace and record IDs, reporting periods, the decisions, plans, criteria, rules and task instructions you save or start, and the titles and links you choose to share. OrgX returns workspace records you are allowed to see, stores what you save and may record usage. When you start an agent, OrgX sends the task to the AI model provider that runs it. Share only what is meant for the workspace. The plugin contains no local scripts, hooks, file upload or automatic retry.
 
 [Documentation](https://docs.useorgx.com/docs/api/mcp-protocol) · [Privacy](https://useorgx.com/privacy) · [Terms](https://useorgx.com/terms) · [Support](https://useorgx.com/support)

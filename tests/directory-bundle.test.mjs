@@ -70,3 +70,20 @@ test("README pictures are in the bundle", () => {
     assert.ok(readFileSync(resolve(bundle, path)).length > 0, path);
   }
 });
+
+test("picking up work reads the record and never settles what is open", () => {
+  const text = skill("pick-up");
+  assert.ok(text.indexOf("orgx_search") < text.indexOf("orgx_inspect"));
+  assert.match(text, /Never present a pending decision as settled/u);
+  assert.doesNotMatch(text, /orgx_(?:update_work|capture_decision|start_agent_task)/u);
+});
+
+test("a decision is confirmed before it is saved, and saving does not approve it", () => {
+  const text = skill("save-decision");
+  assert.ok(text.indexOf("ask for confirmation") < text.indexOf("call `orgx_capture_decision` once"));
+  assert.match(text, /Saving a decision does not approve it/u);
+});
+
+test("the listing says where work across tools is still in beta", () => {
+  assert.match(read("README.md"), /picking up work across some pairs of tools is in beta/u);
+});
