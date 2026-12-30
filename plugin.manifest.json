@@ -1,13 +1,15 @@
 {
   "plugin_name": "@useorgx/claude-code-plugin",
-  "version": "0.1.17",
-  "manifest_fingerprint": "sha256:51f3f67169068b6f78ca251daaa8a77a4de96b9a0927c101d70eb62e59ff4fe9",
+  "version": "0.1.18",
+  "manifest_fingerprint": "sha256:ccf1d61f11c08da0b039908ed09247d1a288749beb656ec10b5b3f2bae07dfb1",
   "capabilities": [
     "commands:user-invoked",
     "mcp:remote-oauth",
     "skills:static",
     "hooks:explicit-attachment-retry",
-    "local-state:explicit-attachment-outbox"
+    "local-state:explicit-attachment-outbox",
+    "hooks:opt-in-cross-review",
+    "local-state:opt-in-cross-review"
   ],
   "mcp_tools": [
     "orgx_get_agent_status",
@@ -55,5 +57,5 @@
       "expired": "reject_and_reauthenticate"
     }
   },
-  "notes": "Eight existing OrgX operations use native OAuth and current server authority. Explicit user-selected attachment requests may be stored privately with stable retry keys. One bounded Stop hook asks the current Claude runtime to retry only pending requests from this session; it has no network or credential access. No file discovery, automatic capture, new publication, local sidecar, or embedded credentials. Write grants remain required; attachment does not approve or complete work. Standard hosted MCP usage may be recorded. This runtime change requires new directory review. The source package is unsigned."
+  "notes": "Eight existing OrgX operations use native OAuth and current server authority. Explicit user-selected attachment requests may be stored privately with stable retry keys. One bounded Stop hook asks the current Claude runtime to retry only pending requests from this session; it has no network or credential access. No file discovery, automatic capture, new publication, local sidecar, or embedded credentials. Write grants remain required; attachment does not approve or complete work. Standard hosted MCP usage may be recorded. Separately, cross-review is off until the person turns it on in a repository. There, two hooks give the person's requests, the change made for them, and read access to that repository to the person's own installed Codex, and return its findings to Claude. Nothing from cross-review is sent to OrgX. This runtime change requires new directory review. The source package is unsigned."
 }

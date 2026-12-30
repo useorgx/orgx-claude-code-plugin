@@ -1,6 +1,6 @@
 {
   "name": "@useorgx/claude-code-plugin",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "description": "Connect Claude Code to OrgX status, bounded work updates, and reviewable outputs through native OAuth.",
   "type": "module",
   "private": false,
@@ -20,7 +20,8 @@
     "hooks/hooks.json",
     "scripts/attachment-outbox.mjs",
     "plugin.manifest.json",
-    "README.md"
+    "README.md",
+    "scripts/cross-review/"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",

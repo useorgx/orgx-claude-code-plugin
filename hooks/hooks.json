@@ -1,5 +1,5 @@
 {
-  "description": "Retry only explicitly queued user attachments through the current Claude OAuth runtime; no capture or direct network calls.",
+  "description": "Retry only explicitly queued user attachments through the current Claude OAuth runtime; no capture or direct network calls. Cross-review hooks act only in repositories where the person turned it on.",
   "hooks": {
     "Stop": [
       {
@@ -12,6 +12,27 @@
               "stop"
             ],
             "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"${CLAUDE_PLUGIN_ROOT}/scripts/cross-review/cli.mjs\"; [ -f \"$f\" ] && command -v node >/dev/null 2>&1 || exit 0; node \"$f\" hook --client claude",
+            "timeout": 900,
+            "statusMessage": "Cross-review: Codex is checking for changes, if it is on here"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"${CLAUDE_PLUGIN_ROOT}/scripts/cross-review/cli.mjs\"; [ -f \"$f\" ] && command -v node >/dev/null 2>&1 || exit 0; node \"$f\" hook --client claude",
+            "timeout": 60
           }
         ]
       }

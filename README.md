@@ -14,14 +14,42 @@ The plugin surface is intentionally small:
   `/orgx-claude-code-plugin:orgx-attach-output`
 - one static setup skill for connection troubleshooting
 - one `Stop` hook and a dependency-free attachment outbox helper
+- cross-review, off until you turn it on: Codex reviews what Claude Code writes
 
-Version 0.1.17 can retain an attachment request that the user explicitly queues.
-At the end of a response, the `Stop` hook can ask the current Claude session to
+Version 0.1.17 and later can retain an attachment request that the user explicitly queues.
+At the end of a response, its `Stop` hook can ask the current Claude session to
 retry that request through the existing OrgX MCP connection. The helper reads
 only the hook's session identifier and loop flag; it does not read project files,
-session text, or transcripts. OrgX receives only the requested operation's
+session text, or transcripts. Cross-review is separate and described below.
+OrgX receives only the requested operation's
 inputs, subject to the authenticated account's permissions. The hook makes no
 HTTP requests and reads no OAuth credentials.
+
+## Have Codex review what Claude Code writes
+
+In Claude Code 2.1.337 or later:
+
+```text
+/plugin install useorgx/orgx-claude-code-plugin
+```
+
+Then say **"turn on cross-review with Astra"**, or leave the model out to use
+Codex's default. It starts with your next message.
+
+When Claude Code finishes a change, Codex reads your request and the change, and any
+problem goes straight back to Claude Code to fix. It stops after 2 reviews for each
+thing you ask. It needs both programs on the same computer, both signed in,
+Node.js 18 or later, and macOS or Linux. It needs no OrgX account.
+
+- It is off until you turn it on, one repository at a time.
+- "NOT reviewed" means the review could not run, with the reason. It is never a
+  pass, and that change is included in the next review.
+- Each review uses your own Codex plan or key. Messages that change no files
+  cost nothing.
+- Your requests and the change go to Codex, with recognized secrets masked, and
+  it can read the repository's files. Nothing from it is sent to OrgX. Its
+  notes stay in `~/.orgx/cross-review`.
+- It does not run in cloud sessions, on the web or on a phone.
 
 ## Install from the public marketplace
 
@@ -110,8 +138,8 @@ client release; local source updates are not evidence of publication.
 The source files keep their short names under `commands/`; Claude Code adds the
 plugin namespace to installed slash-command invocations.
 
-The commands are user-invoked. The `Stop` hook handles only explicitly queued
-attachment requests from its own session.
+The commands are user-invoked. The attachment `Stop` hook handles only
+explicitly queued attachment requests from its own session.
 
 ## Session security boundary
 
@@ -121,8 +149,8 @@ native OAuth connection. Stored request data and an earlier MCP response grant
 no continuing authority. Expired or missing authorization requires native OAuth
 reauthentication; a denied or invalid request stays paused.
 
-The plugin does not read or transmit the current working directory, repository
-path, or path aliases. Queued requests live in the user's home directory at
+Apart from cross-review where you turned it on, the plugin does not read or
+transmit the current working directory, repository path, or path aliases. Queued requests live in the user's home directory at
 `~/.config/useorgx/claude-code/attachment-outbox`, with directory mode `0700` and
 file mode `0600`. It retains only the selected attachment request and its retry
 state, with at most 20 entries of 64 KiB each. It does not discover files, upload
@@ -154,7 +182,7 @@ artifact. Review, client acceptance and work completion remain separate. The
 outbox does not replace Wizard's runtime capture.
 
 `plugin.manifest.json` records this boundary as a machine-checked contract.
-Version 0.1.17 requires a new directory review. Local protocol tests establish
+Version 0.1.18 requires a new directory review. Local protocol tests establish
 the hook and queue behavior; they do not prove native OAuth, a live attachment,
 directory publication or a signed package. Deploy the matching app attachment
 route and MCP `claude-code` profile before distributing this version.
