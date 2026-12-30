@@ -1,6 +1,6 @@
 ---
 name: save-rule
-description: Save a correction or preference as a standing OrgX rule, so later agent work is checked against it. Use when the user asks OrgX to remember a correction, or says a ruling should hold for future work too.
+description: Correct an agent once and OrgX checks later agent work against it. Use when the user asks OrgX to remember a correction, or says a ruling should hold for future work too.
 ---
 
 Turn one correction into a rule that later work in the workspace is checked against.

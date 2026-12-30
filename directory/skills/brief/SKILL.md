@@ -1,6 +1,6 @@
 ---
 name: brief
-description: Show what needs the user's attention in OrgX and what their AI agents finished. Use when the user asks what needs them in OrgX, what their agents finished or got stuck on, or wants a catch-up on work recorded in OrgX.
+description: See what needs you, what your AI agents finished and what is stuck, in one short answer. Use when the user asks what needs them in OrgX, what their agents finished or got stuck on, or wants a catch-up on work recorded in OrgX.
 ---
 
 Call `orgx_get_operator_brief` once. Use `period: "day"` unless the user asks for a longer window, then use `"week"` or `"30d"`. Leave `detail` at its default. Do not call other external tools unless the user asks for more.

@@ -1,6 +1,6 @@
 ---
 name: attach-output
-description: Link a finished file or page to existing OrgX work so it can be reviewed.
+description: Attach a finished file or page to its task, so the proof sits with the work.
 disable-model-invocation: true
 ---
 
