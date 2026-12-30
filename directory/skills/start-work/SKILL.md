@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 Start one existing OrgX task, after the user has seen what it will cost and what it may touch.
 
+If a required tool is missing, stop at that step. Offer to reconnect OrgX with Read to estimate or Operate to start. Require a positive USD limit and explicit allowed actions, even when the list is empty. Never start autonomously.
+
 1. **Find the task.** Use the OrgX link or ID the user gave. If they gave a name, call `orgx_search` with `type: "task"` and that name, and ask which one they mean when more than one fits. Never pass a name as an ID. If no task exists yet, offer the plan-goal skill and stop.
 2. **Read it.** Call `orgx_inspect` with `type: "task"`. If it has no acceptance criteria, say so and offer to agree them first. Stop if the task is already running or finished.
 3. **Check it can run.** Call `orgx_check_execution_readiness`. If `agent_start.allowed` is false, give the reason and next step it returns, and stop. Having OrgX run agents needs a paid plan or agent credit.

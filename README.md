@@ -60,7 +60,13 @@ The plugin connects to:
 https://mcp.useorgx.com/mcp?profile=claude-code
 ```
 
-That closed-world profile exposes exactly eight OrgX tools:
+The planned `claude-code` profile supports up to 14 tools. Your OAuth
+permissions determine which tools you see. The four commands in this
+Claude Code package and its attachment hook keep their current permissions.
+The [Orgx Work Brief directory plugin](https://github.com/useorgx/orgx-claude-code-plugin/blob/codex/directory-bundle-dec15/directory/README.md) uses the same
+server with a different set of skills.
+
+**Existing grants** keep up to eight tools, even after a token refresh.
 
 - `orgx_search`
 - `orgx_inspect`
@@ -71,25 +77,33 @@ That closed-world profile exposes exactly eight OrgX tools:
 - `orgx_get_operator_brief`
 - `orgx_update_work`
 
-The update operation accepts either a bounded content patch or one output
-attachment. It requires a stable retry key and the account's write grant.
-Attachment enters review; it does not approve or complete the work. The profile
-does not expose business-data deletion or workflow state-transition tools.
-Standard OrgX MCP usage may be recorded by the hosted service for operation and
-metering. The installed plugin adds no local telemetry or background reporting.
+**Fresh OAuth consent** after the server update can enable six more tools
+under the existing scopes. These let Claude validate and save plans, record
+decisions, check readiness, estimate costs and start paid agent tasks.
 
-The `claude-code` selector uses the seven named informational operations plus
-the existing `orgx_update_work` operation. The release manifest binds this exact
-profile into its fingerprint. Existing `read-only` clients retain their seven
-informational operations. Broader directory and runtime profiles are separate.
+- `orgx_validate_initiative_plan`
+- `orgx_create_initiative_hierarchy`
+- `orgx_capture_decision`
+- `orgx_check_execution_readiness`
+- `orgx_estimate_agent_task`
+- `orgx_start_agent_task`
 
-After updating an older installation, refresh its MCP connection and verify the
-eight authenticated tools above. A read-only OAuth grant can hide the write
-operation; the native consent flow must grant write access before attachment.
-If the profile is unavailable, stop the OrgX
-command and report the connection mismatch. Do not select a broader profile or
-guess a replacement tool. Profile changes require server deployment before a
-client release; local source updates are not evidence of publication.
+Read access hides writes. Saving changes and starting paid work require
+the corresponding write permissions. Confirm the task, cost estimate,
+spending limit and any outside actions before starting an agent. This
+package's commands and attachment hook never start agents.
+
+The update operation accepts a bounded content patch or one output
+attachment and requires a stable retry key. An attachment goes to review.
+The profile has no tools for deleting work, approving it or marking it complete.
+Standard OrgX MCP usage may be recorded by the hosted service for operation
+and metering. The installed plugin adds no local telemetry or background
+reporting.
+
+The release manifest fingerprint binds the profile and its full tool list.
+The separate `read-only` profile keeps its seven informational operations.
+If a requested tool is missing, check the current grant and deployed profile
+before reconnecting. Do not switch to a broader profile or guess a tool name.
 
 ## User-invoked workflows
 

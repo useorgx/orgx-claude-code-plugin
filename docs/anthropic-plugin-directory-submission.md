@@ -2,6 +2,9 @@
 
 ## Current state
 
+This runbook covers the repository root package for Claude Code. The
+`directory/` package for Orgx Work Brief has its own manifest and review.
+
 **Prepared, not submitted.** Version 0.1.17 adds a `Stop` hook and private local
 outbox for explicitly queued attachment requests. This runtime change requires
 a new directory review and matching hosted app/MCP deployment. It does not
@@ -57,11 +60,15 @@ call, and users must not force a live lock or delete unrelated files.
 
 The `Stop` hook does not run for a user interrupt or an API-error termination.
 Requests remain pending in those cases; the hook provides no delivery proof.
-The fixed eight-operation profile permits content edits and reviewable output
-attachment only when requested and authorized. It exposes no deletion or
-workflow transition operation. Standard
-OrgX MCP usage may be recorded by the hosted service for operation and metering;
-the plugin itself adds no local telemetry or background reporting.
+The planned server profile keeps existing grants at up to eight tools.
+Fresh OAuth consent can enable six more tools for planning, decision capture,
+readiness, cost estimates and paid agent starts. The same OAuth scopes limit
+access in both cases. Read access hides writes. Confirm the task, cost,
+spending limit and outside actions before a paid start. The root commands
+and attachment hook never start agents. The profile excludes approval and
+completion. Standard OrgX MCP usage may be recorded by the hosted service
+for operation and metering. The plugin itself adds no local telemetry or
+background reporting.
 
 ## Policy mapping
 
@@ -107,7 +114,8 @@ Official policy and submission documentation:
    select `orgx`, and complete native OAuth.
 7. Confirm the matching app attachment route and MCP profile are deployed, then confirm the endpoint is
    `https://mcp.useorgx.com/mcp?profile=claude-code` and the server is
-   connected. With a write grant, confirm it advertises exactly these eight profile tools:
+   connected. Check that grants issued before the update retain only the
+   permitted subset of these eight tools, including after token refresh.
 
    - `orgx_search`
    - `orgx_inspect`
@@ -117,6 +125,19 @@ Official policy and submission documentation:
    - `orgx_get_operation_status`
    - `orgx_update_work`
    - `orgx_get_operator_brief`
+
+   With fresh OAuth consent and all required scopes, confirm the server
+   advertises these six additional tools for a total of 14.
+
+   - `orgx_validate_initiative_plan`
+   - `orgx_create_initiative_hierarchy`
+   - `orgx_capture_decision`
+   - `orgx_check_execution_readiness`
+   - `orgx_estimate_agent_task`
+   - `orgx_start_agent_task`
+
+   Verify that Read access excludes writes and that consent alone never
+   starts a task. Use a controlled test workspace for paid operations.
 
 8. Use the provider's secure reviewer-credential field for the populated test
    account. Never put reviewer credentials in this repository, a PR, an issue,
@@ -173,7 +194,8 @@ publication; the source package makes no cryptographic signing claim.
 - [ ] clean remote HTTPS marketplace install passed with SSH disabled
 - [ ] released OrgX wizard copied `.mcp.json` and pruned legacy runtime files
 - [ ] native OAuth completed with the reviewer account
-- [ ] all eight advertised MCP tools exercised with seeded data
+- [ ] original grant and refresh verified against the eight-tool limit
+- [ ] fresh consent and scope filtering verified for all 14 tools with seeded data
 - [ ] originating-session Stop retry exercised through native OAuth with a stored artifact readback
 - [ ] privacy, terms, support, repository, and MCP URLs respond publicly
 

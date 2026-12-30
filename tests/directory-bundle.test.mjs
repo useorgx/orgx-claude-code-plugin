@@ -89,9 +89,30 @@ test("writes wait for the user's confirmation", () => {
   assert.match(skill("save-rule"), /Ask for confirmation before saving/u);
 });
 
-test("the bundle uses the connector's own address, so both listings show one set of tools", () => {
-  const servers = JSON.parse(read(".mcp.json")).mcpServers;
-  assert.equal(servers.orgx.url, "https://mcp.useorgx.com/claude");
+test("the directory plugin keeps the complete server declaration from live commit 13c4976", () => {
+  const url = "https://mcp.useorgx.com/mcp?profile=claude-code";
+  assert.deepEqual(JSON.parse(read(".mcp.json")), { mcpServers: { orgx: { type: "http", url } } });
+  assert.ok(read("README.md").includes(url));
+  assert.match(read("README.md"), /six additional tools/u);
+});
+
+test("all eleven skills use tools declared for the Claude Code profile", () => {
+  const manifest = JSON.parse(read("../plugin.manifest.json"));
+  assert.equal(manifest.mcp_contract.profile, "claude-code");
+  const names = readdirSync(resolve(bundle, "skills"));
+  assert.equal(names.length, 11);
+  const required = new Set();
+  for (const name of names) {
+    const text = skill(name);
+    for (const id of text.match(/\borgx_[a-z0-9_]+\b/gu) ?? []) {
+      assert.ok(manifest.mcp_tools.includes(id), name + " needs " + id);
+      required.add(id);
+    }
+  }
+  assert.equal(required.size, 13);
+  for (const name of ["plan-goal", "save-decision", "start-work", "run-project"]) {
+    assert.match(skill(name), /reconnect OrgX/u, name);
+  }
 });
 
 test("planning never starts work, and a plan is confirmed before it is saved", () => {
