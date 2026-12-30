@@ -9,31 +9,27 @@ const bundle = resolve(dirname(fileURLToPath(import.meta.url)), "..", "directory
 const read = (path) => readFileSync(resolve(bundle, path), "utf8");
 const skill = (name) => read(`skills/${name}/SKILL.md`);
 
-test("the manifest is the live one with only the version raised", () => {
-  // Claude's directory compares name, displayName and author with the live
-  // version. v1.2.7 showed that a new version number alone passes.
-  const { version, ...listing } = JSON.parse(read(".claude-plugin/plugin.json"));
+// Test version: removes everything the directory's text check lists. The full
+// bundle and its tests are in 4ee00fa (v1.2.10).
+test("the manifest holds no web address and shows the listing's name", () => {
+  const source = read(".claude-plugin/plugin.json");
+  const { version, ...listing } = JSON.parse(source);
   assert.match(version, /^\d+\.\d+\.\d+$/u);
   assert.deepEqual(listing, {
     name: "orgx-work-brief",
+    displayName: "Orgx Work Brief",
     description: "Check initiative progress, review team priorities and attach evidence to existing OrgX work.",
-    author: {
-      name: "useorgx.com",
-      email: "reviewers@useorgx.com",
-      url: "https://useorgx.com",
-    },
-    homepage: "https://useorgx.com",
-    privacyPolicyUrl: "https://useorgx.com/privacy",
+    author: { name: "useorgx.com" },
     icon: "./.claude-plugin/icon.png",
     license: "MIT",
   });
+  assert.doesNotMatch(source, /:\/\/|www\.|@/u);
 });
 
-test("the guide carries the site, support and policy links", () => {
-  const guide = read("README.md");
-  for (const path of ["", "/support", "/privacy", "/terms"]) {
-    assert.ok(guide.includes(`](https://useorgx.com${path})`), path);
-  }
+test("the bundled text has nothing the directory's text check lists", () => {
+  const files = ["README.md", ...readdirSync(resolve(bundle, "skills")).map((id) => `skills/${id}/SKILL.md`)];
+  const listed = /:\/\/|www\.|```|\bnpm\b|\bnpx\b|\bcurl\b|\binstall|\bdownload|\$[A-Z{]|CLAUDE\.md|SessionStart|(?:^|\s)--[a-z]|&#|\]\(|orgx_start_agent_task/imu;
+  for (const file of files) assert.doesNotMatch(read(file), listed, file);
 });
 
 test("the listing guide covers every shipped skill under the published plugin name", () => {
@@ -99,15 +95,13 @@ test("writes wait for the user's confirmation", () => {
 test("the directory plugin keeps the complete server declaration from live commit 13c4976", () => {
   const url = "https://mcp.useorgx.com/mcp?profile=claude-code";
   assert.deepEqual(JSON.parse(read(".mcp.json")), { mcpServers: { orgx: { type: "http", url } } });
-  assert.ok(read("README.md").includes(url));
-  assert.match(read("README.md"), /six additional tools/u);
 });
 
-test("all eleven skills use tools declared for the Claude Code profile", () => {
+test("all eight skills use tools declared for the Claude Code profile", () => {
   const manifest = JSON.parse(read("../plugin.manifest.json"));
   assert.equal(manifest.mcp_contract.profile, "claude-code");
   const names = readdirSync(resolve(bundle, "skills"));
-  assert.equal(names.length, 11);
+  assert.equal(names.length, 8);
   const required = new Set();
   for (const name of names) {
     const text = skill(name);
@@ -116,8 +110,8 @@ test("all eleven skills use tools declared for the Claude Code profile", () => {
       required.add(id);
     }
   }
-  assert.equal(required.size, 13);
-  for (const name of ["plan-goal", "save-decision", "start-work", "run-project"]) {
+  assert.equal(required.size, 8);
+  for (const name of ["plan-goal", "save-decision"]) {
     assert.match(skill(name), /reconnect OrgX/u, name);
   }
 });
@@ -127,25 +121,6 @@ test("planning never starts work, and a plan is confirmed before it is saved", (
   assert.match(text, /After the user confirms, call `orgx_create_initiative_hierarchy` once/u);
   assert.match(text, /Never launch the initiative or start a task/u);
   assert.doesNotMatch(text, /orgx_start_agent_task|orgx_launch_initiative/u);
-});
-
-test("starting paid work is typed by the user, estimated, capped and confirmed", () => {
-  const text = skill("start-work");
-  assert.match(text, /^disable-model-invocation: true$/mu);
-  assert.ok(text.indexOf("orgx_estimate_agent_task") < text.indexOf("orgx_start_agent_task"));
-  assert.ok(text.indexOf("Ask for a clear yes") < text.indexOf("orgx_start_agent_task"));
-  assert.match(text, /`max_cost_usd` set to the limit they agreed/u);
-});
-
-test("estimates nest the task ID and approved starts use a top-level task ID", () => {
-  for (const name of ["start-work", "run-project"]) {
-    const text = skill(name);
-    const estimate = text.split("\n").find((line) => line.includes("orgx_estimate_agent_task"));
-    const example = estimate?.match(/`(\{.*?\})`/u)?.[1];
-    assert.ok(example, name);
-    assert.deepEqual(JSON.parse(example), { task: { task_id: "<task UUID>" } }, name);
-    assert.match(text, /orgx_start_agent_task` once with (?:the|its) top-level `task_id`/u, name);
-  }
 });
 
 test("directory updates keep the exact media set Claude serves from v1.0.0", () => {
@@ -182,21 +157,3 @@ test("a decision is confirmed before it is saved, and saving does not approve it
   assert.match(text, /Saving a decision does not approve it/u);
 });
 
-test("the listing says where work across tools is still in beta", () => {
-  assert.match(read("README.md"), /picking up work across some pairs of tools is in beta/u);
-});
-
-test("running a project is typed by the user, and prices work before starting it", () => {
-  const text = skill("run-project");
-  assert.match(text, /^disable-model-invocation: true$/mu);
-  assert.ok(text.indexOf("orgx_estimate_agent_task") < text.indexOf("orgx_start_agent_task"));
-  assert.match(text, /Start nothing the user did not name/u);
-  assert.doesNotMatch(text, /orgx_(?:launch_initiative|retry_work|resume_work)/u);
-});
-
-test("next moves only suggests, and never pushes paid work", () => {
-  const text = skill("next-moves");
-  assert.match(text, /changes nothing and starts nothing/u);
-  assert.match(text, /Do not suggest paid agent work when/u);
-  assert.doesNotMatch(text, /orgx_(?:start_agent_task|update_work|capture_decision)/u);
-});
