@@ -1,46 +1,67 @@
-# OrgX Work Brief
+# OrgX
 
-Your AI agents say the work is done. You still have to find it, check it and work out what is waiting on you.
+**Stop checking everything your AI agents hand you.**
 
-OrgX fixes that at both ends. You say what "done" means before the work starts, and OrgX keeps one record of what came back, whichever AI tool did it. This plugin brings both into Claude.
+Agents say "done". Then you read all of it, find what's missing and explain the same thing again next week. OrgX learns what your team accepts, checks agent work against it and brings you the calls that need you.
 
-## Ask Claude
+![An OrgX receipt for a sample project. The agent reports the work done. One requirement is marked met and one is not marked.](images/receipt.png)
 
-- "Before anyone starts the launch page task in OrgX, help me write down what done means."
-- "Remember this in OrgX for next time: never quote a price without linking the pricing page."
+*An OrgX receipt, with sample data. The agent said "done". One requirement was never marked.*
+
+## What you can do
+
+- **Turn a goal into a plan.** Claude drafts the workstreams and tasks with you and saves them in OrgX.
+- **Say what "done" means first.** Agree a few things finished work must show, building on decisions you already made.
+- **Put agents on it.** See the estimated cost, set a spending limit, then start.
+- **Correct it once.** Save a correction as a rule, and OrgX checks later agent work against it.
+- **See the proof, not only the claim.** Look at what was delivered, what was checked and what is missing.
+- **Answer only what needs you.** Each open decision comes with its context and a link to settle it.
+
+Work recorded from Claude, ChatGPT and coding agents such as Claude Code and Codex lands in the same place, so you don't start over when you switch tools.
+
+![An OrgX decision for a sample project, with a recommendation and what happens if it is approved or sent back.](images/decision.png)
+
+*A decision waiting for you, with sample data.*
+
+## Try asking
+
+- "Plan our onboarding redesign in OrgX. Show me the plan before you save it."
+- "Before anyone starts the launch page, help me write down what done means."
 - "What did my agents finish this week, where is the proof, and what needs me?"
+- "Remember this in OrgX: never quote a price without linking the pricing page."
 
-## What it does
+## Commands
 
-**Before the work**
+You can just ask, or type a command. Starting an agent and attaching proof run only when you type them.
 
-- `/orgx-work-brief:define-done` agrees the finish line for an OrgX task, drawing on decisions you already made.
-- `/orgx-work-brief:save-rule` turns a correction into a standing rule that later agent work in OrgX is checked against.
-
-**After the work**
-
-- `/orgx-work-brief:brief` shows what needs your answer and what finished recently. Ask for a day, a week or 30 days.
-- `/orgx-work-brief:status` shows progress, blockers and open decisions for one piece of work. Give its name or a link.
-- `/orgx-work-brief:attach-output` links a finished file or page to existing OrgX work for review. It may start a check that uses paid model time, so it runs only when you type it.
-
-You can type a command or, for everything except attaching, just ask. Claude shows you the exact text and waits for your yes before it saves anything.
-
-## What to expect
-
-- It works with tasks that already exist in OrgX. It does not create work or start agents.
-- Changing a finish line replaces the current list. Once you have signed one in OrgX, Claude cannot change it.
-- It shows work recorded in OrgX. Work your agents did elsewhere appears only if it was recorded there.
-- Attached proof is there for you to check. A link by itself does not mean the work is correct.
-- Claude does not approve or reject anything for you. You make those calls in OrgX.
+| Command | What you get |
+| --- | --- |
+| `/orgx-work-brief:plan-goal` | A goal turned into a saved plan |
+| `/orgx-work-brief:define-done` | A finish line agreed before the work starts |
+| `/orgx-work-brief:start-work` | An agent on one task, inside a limit you set |
+| `/orgx-work-brief:brief` | What needs you, what finished and what is stuck |
+| `/orgx-work-brief:status` | Progress, blockers and decisions for one project |
+| `/orgx-work-brief:save-rule` | A correction that later agent work is checked against |
+| `/orgx-work-brief:attach-output` | A finished file or page attached to its task |
 
 ## Get started
 
-1. Add the plugin and connect the bundled OrgX connector.
-2. Sign in, or create an account at [useorgx.com](https://useorgx.com). There is a free plan.
-3. Choose Read to see briefs and progress. Saving criteria, rules or attachments also needs write access, and only the workspace owner can save rules.
+1. Add the plugin and connect OrgX.
+2. Sign in, or create an account at [useorgx.com](https://useorgx.com). It's free for one active project, with no card.
+3. Ask Claude to plan your first goal.
+
+Choose Read to look things up. Choose Operate to save plans, rules and proof, and to start agents. Your own Claude can work on tasks on any plan. Having OrgX run agents for you needs a paid plan, and that work uses your OrgX budget.
+
+## You stay in control
+
+- Claude shows you what it will save or start and waits for your yes.
+- Claude doesn't approve or reject anything for you. You make those calls in OrgX.
+- Once you have signed what done means in OrgX, Claude can't change it.
+- Only the workspace owner can save rules.
+- OrgX shows what was recorded there. Attached proof is for you to check, and a link by itself doesn't mean the work is correct.
 
 ## Data handling
 
-Claude sends tool arguments to https://mcp.useorgx.com using the claude-code profile. These can include search words, workspace and record IDs, reporting periods, the criteria and rules you save, and the title and URL you choose to share. OrgX returns authorized workspace records to Claude, stores what you save on the matching task, workspace or work record and may record usage. Share only links intended for the workspace. The bundle contains no local scripts, hooks, file upload or automatic retry.
+Claude sends tool arguments to https://mcp.useorgx.com/claude. These can include search words, workspace and record IDs, reporting periods, the plans, criteria, rules and task instructions you save or start, and the titles and links you choose to share. OrgX returns workspace records you are allowed to see, stores what you save and may record usage. When you start an agent, OrgX sends the task to the AI model provider that runs it. Share only what is meant for the workspace. The plugin contains no local scripts, hooks, file upload or automatic retry.
 
 [Documentation](https://docs.useorgx.com/docs/api/mcp-protocol) · [Privacy](https://useorgx.com/privacy) · [Terms](https://useorgx.com/terms) · [Support](https://useorgx.com/support)

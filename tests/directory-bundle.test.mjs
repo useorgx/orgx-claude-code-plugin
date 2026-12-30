@@ -11,7 +11,8 @@ const skill = (name) => read(`skills/${name}/SKILL.md`);
 test("directory listing keeps its permanent id and shows the OrgX name", () => {
   const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
   assert.equal(manifest.name, "orgx-work-brief");
-  assert.equal(manifest.displayName, "OrgX Work Brief");
+  assert.equal(manifest.displayName, "OrgX");
+  assert.ok(manifest.description.length <= 200);
 });
 
 test("Claude can load the read-only skills, and attaching stays user-invoked", () => {
@@ -42,4 +43,30 @@ test("defining done replaces one list and leaves signed ones alone", () => {
 test("writes wait for the user's confirmation", () => {
   assert.match(skill("define-done"), /After the user confirms the exact list/u);
   assert.match(skill("save-rule"), /Ask for confirmation before saving/u);
+});
+
+test("the bundle uses the connector's own address, so both listings show one set of tools", () => {
+  const servers = JSON.parse(read(".mcp.json")).mcpServers;
+  assert.equal(servers.orgx.url, "https://mcp.useorgx.com/claude");
+});
+
+test("planning never starts work, and a plan is confirmed before it is saved", () => {
+  const text = skill("plan-goal");
+  assert.match(text, /After the user confirms, call `orgx_create_initiative_hierarchy` once/u);
+  assert.match(text, /Never launch the initiative or start a task/u);
+  assert.doesNotMatch(text, /orgx_start_agent_task|orgx_launch_initiative/u);
+});
+
+test("starting paid work is typed by the user, estimated, capped and confirmed", () => {
+  const text = skill("start-work");
+  assert.match(text, /^disable-model-invocation: true$/mu);
+  assert.ok(text.indexOf("orgx_estimate_agent_task") < text.indexOf("orgx_start_agent_task"));
+  assert.ok(text.indexOf("Ask for a clear yes") < text.indexOf("orgx_start_agent_task"));
+  assert.match(text, /`max_cost_usd` set to the limit they agreed/u);
+});
+
+test("README pictures are in the bundle", () => {
+  for (const [, path] of read("README.md").matchAll(/!\[[^\]]+\]\(([^)]+)\)/gu)) {
+    assert.ok(readFileSync(resolve(bundle, path)).length > 0, path);
+  }
 });

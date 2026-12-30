@@ -1,6 +1,6 @@
 ---
 name: status
-description: Check progress, blockers and open decisions for one piece of work in OrgX. Use when the user asks how a named OrgX project, launch or initiative is going, what is blocking it, or which decisions it is waiting on.
+description: See how a project is going, what is blocking it and which decisions it is waiting on. Use when the user asks about a named OrgX project, launch or initiative.
 ---
 
 Find the initiative first:
