@@ -1,8 +1,8 @@
 {
   "name": "orgx-work-brief",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "description": "Check initiative progress, review team priorities and attach evidence to existing OrgX work.",
-  "author": { "name": "useorgx.com" },
+  "author": { "name": "useorgx.com", "email": "reviewers@useorgx.com", "url": "https://useorgx.com" },
   "icon": "./.claude-plugin/icon.png",
   "license": "MIT"
 }

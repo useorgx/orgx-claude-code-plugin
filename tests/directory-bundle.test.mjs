@@ -9,20 +9,25 @@ const bundle = resolve(dirname(fileURLToPath(import.meta.url)), "..", "directory
 const read = (path) => readFileSync(resolve(bundle, path), "utf8");
 const skill = (name) => read(`skills/${name}/SKILL.md`);
 
-test("the manifest keeps the published identity and holds no links", () => {
+test("the manifest keeps the published identity and no other links", () => {
   // Every release changes the version, so the directory rereads this file. It
-  // refused v1.2.4 for the links here, although they matched the live version.
+  // refused v1.2.4 for the links here, and v1.2.5 because the author no longer
+  // matched the live version. The author link is the only one allowed.
   const source = read(".claude-plugin/plugin.json");
   const { version, ...listing } = JSON.parse(source);
   assert.match(version, /^\d+\.\d+\.\d+$/u);
   assert.deepEqual(listing, {
     name: "orgx-work-brief",
     description: "Check initiative progress, review team priorities and attach evidence to existing OrgX work.",
-    author: { name: "useorgx.com" },
+    author: {
+      name: "useorgx.com",
+      email: "reviewers@useorgx.com",
+      url: "https://useorgx.com",
+    },
     icon: "./.claude-plugin/icon.png",
     license: "MIT",
   });
-  assert.doesNotMatch(source, /:\/\/|www\.|@/u);
+  assert.equal(source.split("://").length - 1, 1);
 });
 
 test("the guide carries the support and policy links the manifest leaves out", () => {
