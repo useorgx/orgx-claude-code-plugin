@@ -1,19 +1,10 @@
 {
   "name": "orgx-work-brief",
-  "version": "1.2.3",
-  "description": "Stop checking everything your AI agents hand you. OrgX gives Claude, ChatGPT, Codex and Cursor the same goals, decisions and standards, so your organization carries on from one to the next.",
+  "version": "1.2.4",
+  "description": "Check initiative progress, review team priorities and attach evidence to existing OrgX work.",
   "author": { "name": "useorgx.com", "email": "reviewers@useorgx.com", "url": "https://useorgx.com" },
   "homepage": "https://useorgx.com",
   "privacyPolicyUrl": "https://useorgx.com/privacy",
-  "keywords": [
-    "OrgX",
-    "AI agents",
-    "agent handoffs",
-    "project planning",
-    "task tracking",
-    "team decisions",
-    "work receipts"
-  ],
   "icon": "./.claude-plugin/icon.png",
   "license": "MIT"
 }
