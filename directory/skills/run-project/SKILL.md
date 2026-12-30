@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 Run one project with the user, using as much of OrgX as the work needs. Find out which stage it is at and start there. Say in one line what each stage produced before moving on.
 
+If a required tool is missing, keep drafts in chat and explain which steps remain unsaved or unstarted. Offer to reconnect OrgX with Read for checks and estimates or Operate for saves and starts. Require a positive USD limit for each agent task. Never start autonomously.
+
 1. **Start from what exists.** Call `orgx_search` with `type: "initiative"` and the goal. If the project is already in OrgX, call `orgx_inspect` on it and continue from its open work.
 2. **Plan it.** For a new goal, follow the plan-goal skill: draft, validate with `orgx_validate_initiative_plan`, show the whole plan, and save only after a yes.
 3. **Agree what done means.** For the first tasks, follow the define-done skill. Use decisions and rules the organization already has before asking the user for new ones.

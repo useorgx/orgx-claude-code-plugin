@@ -5,6 +5,8 @@ description: Save a decision from this chat so the next agent can find it, which
 
 Carry one decision out of this conversation, so nobody has to explain it again.
 
+If the decision tool is unavailable, show the draft in chat and explain that it is unsaved. Offer to reconnect OrgX with Operate access. Do not use a different write tool.
+
 1. Write the decision as one plain sentence in the user's own words, with the reason in `context`. Include what was ruled out if the user said so. Leave out secrets, personal details and anything they did not decide.
 2. Find where it belongs. Use the OrgX work being discussed, or call `orgx_search` with `type: "initiative"` and the name the user gave. If nothing fits, save it to the workspace and say so.
 3. Show the exact wording and where it will be saved, and ask for confirmation.

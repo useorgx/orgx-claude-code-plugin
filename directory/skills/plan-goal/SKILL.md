@@ -5,6 +5,8 @@ description: Turn a goal into a plan with workstreams, milestones and tasks, sav
 
 Turn one goal into a plan the user agrees with, then save it. Saving a plan does not start any agents.
 
+If validation or saving is unavailable, keep the draft in chat and say which step is missing. Offer to reconnect OrgX with Read to validate or Operate to save. Never claim the draft is saved without confirmation from OrgX.
+
 1. **Understand the goal.** Use what the user already said. Ask at most two questions, and only when the answer would change the plan: what result they want, and what must not happen.
 2. **Look for existing work.** Call `orgx_search` once with `type: "initiative"` and the goal as `query`. If something close already exists, show it and ask whether to use that instead.
 3. **Draft the smallest useful plan.** One initiative, one to four workstreams, and tasks under milestones. Give each task a plain title of up to eight words and a `detail` that says what finished work must show. Use the domains `product`, `engineering`, `marketing`, `sales`, `operations`, `design` or `orchestration`. Do not invent budgets, dates or measurements.

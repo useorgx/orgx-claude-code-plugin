@@ -190,11 +190,20 @@ test("commands use Claude plugin-scoped bundled MCP tool names", () => {
   }
 });
 
-test("public catalog contains exactly eight focused profile tools", () => {
+const freshConsentTools = [
+  "orgx_capture_decision",
+  "orgx_check_execution_readiness",
+  "orgx_create_initiative_hierarchy",
+  "orgx_estimate_agent_task",
+  "orgx_start_agent_task",
+  "orgx_validate_initiative_plan",
+];
+
+test("claude-code declares only the original eight tools and six requiring fresh consent", () => {
   const manifest = JSON.parse(
     readFileSync(resolve(root, "plugin.manifest.json"), "utf8"),
   );
-  assert.deepEqual([...manifest.mcp_tools].sort(), [
+  const originalTools = [
     "orgx_get_agent_status",
     "orgx_get_initiative_progress",
     "orgx_get_next_actions",
@@ -203,11 +212,35 @@ test("public catalog contains exactly eight focused profile tools", () => {
     "orgx_inspect",
     "orgx_search",
     "orgx_update_work",
-  ]);
+  ];
+  assert.deepEqual(
+    [...manifest.mcp_tools].sort(),
+    [...originalTools, ...freshConsentTools].sort(),
+  );
   assert.equal(manifest.mcp_tools.includes("orgx_bootstrap"), false);
+  assert.notEqual(
+    expectedManifestFingerprint({ ...manifest, mcp_tools: originalTools }),
+    expectedManifestFingerprint(manifest),
+  );
 });
 
-test("Claude commands bind the current eight-operation profile", () => {
+test("root commands and the attachment helper never invoke the six new tools", () => {
+  for (const path of [
+    ...walk(resolve(root, "commands")),
+    resolve(root, "scripts/attachment-outbox.mjs"),
+    resolve(root, "hooks/hooks.json"),
+  ]) {
+    const source = readFileSync(path, "utf8");
+    for (const tool of freshConsentTools) {
+      assert.ok(
+        !source.includes(tool),
+        `${relative(root, path)} references ${tool}`,
+      );
+    }
+  }
+});
+
+test("Claude commands bind the claude-code profile", () => {
   const mcp = JSON.parse(readFileSync(resolve(root, ".mcp.json"), "utf8"));
   const manifest = JSON.parse(
     readFileSync(resolve(root, "plugin.manifest.json"), "utf8"),
@@ -343,7 +376,7 @@ test("session security contract rejects plugin-owned TTL or stale-expiry reuse",
   );
 });
 
-test("public copy uses the audited non-destructive profile boundary", () => {
+test("public copy distinguishes root commands from tools requiring fresh consent", () => {
   const expectedDescription =
     "Connect Claude Code to OrgX status, bounded work updates, and reviewable outputs through native OAuth.";
   const pluginManifest = JSON.parse(
@@ -373,6 +406,20 @@ test("public copy uses the audited non-destructive profile boundary", () => {
     assert.doesNotMatch(text, overbroadAccessClaim);
   }
   assert.match(publicCopy[0], /Standard OrgX MCP usage may be recorded/u);
+});
+
+test("setup, manifest and reviewer copy disclose fresh consent for paid starts", () => {
+  for (const path of [
+    "README.md",
+    "skills/orgx-setup/SKILL.md",
+    "plugin.manifest.json",
+    "docs/anthropic-plugin-directory-submission.md",
+  ]) {
+    const text = readFileSync(resolve(root, path), "utf8").replace(/\s+/gu, " ");
+    assert.match(text, /existing grants/iu, path);
+    assert.match(text, /fresh OAuth consent/iu, path);
+    assert.match(text, /paid agent/iu, path);
+  }
 });
 
 test("submission runbook uses Anthropic's current plugin portals", () => {

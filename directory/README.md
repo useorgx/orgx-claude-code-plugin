@@ -59,7 +59,13 @@ You can just ask, or type a command. Running a project, starting an agent and at
 2. Sign in, or create an account at [useorgx.com](https://useorgx.com). It's free for one active project, with no card.
 3. For a read-only first step, ask "What needs my attention in OrgX today?" If you're starting from scratch, ask Claude to plan your first goal.
 
-Choose Read to look things up. Choose Operate to save decisions, plans, rules and proof, and to start agents. Your own Claude can work on tasks on any plan. Agent runs use your OrgX budget, including any free credit.
+Choose **Read** to look up work, check a plan and estimate costs. Choose **Operate** to save decisions, plans, rules and proof, and to start agents. Your own Claude can work on tasks on any plan. Agent runs use your OrgX budget, including any free credit.
+
+**Already connected?** Your existing grant keeps its original access. To enable the new project tools, authorize OrgX again in Claude and review the permissions. Refreshing a token leaves access unchanged.
+
+### What changed in 1.2.2
+
+The plugin uses the same server address as version 1.0.0. With fresh consent, it offers six additional tools. Read access adds plan validation, readiness checks and cost estimates. Operate adds saving plans, recording decisions and starting individual tasks. The tools you see depend on the permissions you grant. If you decline, you can still draft a plan or decision in chat.
 
 ## You stay in control
 
@@ -73,6 +79,6 @@ Choose Read to look things up. Choose Operate to save decisions, plans, rules an
 
 When you attach proof, Claude explains the possible cost and asks you to confirm. After saving the link, OrgX may send the output's name, type, URL and linked work ID to a model provider for an automatic check. This check may incur costs.
 
-Claude sends tool arguments to https://mcp.useorgx.com/claude. These can include search words, workspace and record IDs, reporting periods, the decisions, plans, criteria, rules and task instructions you save or start, and the titles and links you choose to share. OrgX returns workspace records you are allowed to see, stores what you save and may record usage. When you start an agent, OrgX sends the task to the AI model provider that runs it. Share only what is meant for the workspace. The plugin contains no local scripts, hooks, file upload or automatic retry.
+Claude sends tool arguments to `https://mcp.useorgx.com/mcp?profile=claude-code`. These can include search words, workspace and record IDs, reporting periods, the decisions, plans, criteria, rules and task instructions you save or start, and the titles and links you choose to share. OrgX returns workspace records you are allowed to see, stores what you save and may record usage. When you start an agent, OrgX sends the task to the AI model provider that runs it. Share only what is meant for the workspace. The plugin contains no local scripts, hooks, file upload or automatic retry.
 
 [Support](https://useorgx.com/support) · [Privacy](https://useorgx.com/privacy) · [Terms](https://useorgx.com/terms) · [MCP API reference](https://docs.useorgx.com/docs/api/mcp-protocol)
