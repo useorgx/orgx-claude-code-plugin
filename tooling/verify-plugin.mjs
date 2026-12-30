@@ -146,6 +146,7 @@ const expectedPublishedPaths = [
   "skills/",
   "hooks/hooks.json",
   "scripts/attachment-outbox.mjs",
+  "scripts/cross-review/",
   "plugin.manifest.json",
   "README.md",
 ];
@@ -173,7 +174,19 @@ for (const placeholderDirectory of ["agents", "lib"]) {
 }
 for (const [directory, allowed] of [
   ["hooks", [".gitkeep", "hooks.json"]],
-  ["scripts", [".gitkeep", "attachment-outbox.mjs"]],
+  [
+    "scripts",
+    [
+      ".gitkeep",
+      "attachment-outbox.mjs",
+      "cross-review/NOTICES.md",
+      "cross-review/cli.mjs",
+      "cross-review/pair.mjs",
+      "cross-review/paths.mjs",
+      "cross-review/redact.mjs",
+      "cross-review/secret-rules.json",
+    ],
+  ],
 ]) {
   assertSameMembers(
     listFiles(resolve(root, directory)).map((path) =>
@@ -184,7 +197,17 @@ for (const [directory, allowed] of [
   );
 }
 const hooks = readJson(resolve(root, "hooks", "hooks.json"));
-assertSameMembers(Object.keys(hooks.hooks ?? {}), ["Stop"], "hook events");
+assertSameMembers(
+  Object.keys(hooks.hooks ?? {}),
+  ["Stop", "UserPromptSubmit"],
+  "hook events",
+);
+// Cross-review does nothing unless its files are present and the person turned it on in this repository.
+const crossReviewCommand =
+  'f="${CLAUDE_PLUGIN_ROOT}/scripts/cross-review/cli.mjs"; [ -f "$f" ] && command -v node >/dev/null 2>&1 || exit 0; node "$f" hook --client claude';
+const expectedPrompt = [
+  { hooks: [{ type: "command", command: crossReviewCommand, timeout: 60 }] },
+];
 const expectedStop = [
   {
     hooks: [
@@ -196,9 +219,27 @@ const expectedStop = [
       },
     ],
   },
+  {
+    hooks: [
+      {
+        type: "command",
+        command: crossReviewCommand,
+        timeout: 900,
+        statusMessage:
+          "Cross-review: Codex is checking for changes, if it is on here",
+      },
+    ],
+  },
 ];
 if (JSON.stringify(hooks.hooks.Stop) !== JSON.stringify(expectedStop))
-  fail("Stop must invoke only the bounded attachment helper without a shell");
+  fail(
+    "Stop must invoke only the bounded attachment helper and opt-in cross-review",
+  );
+if (
+  JSON.stringify(hooks.hooks.UserPromptSubmit) !==
+  JSON.stringify(expectedPrompt)
+)
+  fail("UserPromptSubmit must invoke only opt-in cross-review");
 for (const forbiddenCommand of [
   "orgx-autopilot-start.md",
   "orgx-autopilot-resume.md",
@@ -312,7 +353,7 @@ for (const required of [
 const skillFiles = listFiles(resolve(root, "skills"));
 assertSameMembers(
   skillFiles.map((path) => relative(resolve(root, "skills"), path)),
-  ["orgx-setup/SKILL.md"],
+  ["cross-review/SKILL.md", "orgx-setup/SKILL.md"],
   "loaded skills",
 );
 
@@ -327,6 +368,8 @@ assertSameMembers(
     "skills:static",
     "hooks:explicit-attachment-retry",
     "local-state:explicit-attachment-outbox",
+    "hooks:opt-in-cross-review",
+    "local-state:opt-in-cross-review",
   ],
   "release capabilities",
 );

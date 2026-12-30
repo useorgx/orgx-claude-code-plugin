@@ -38,10 +38,10 @@ test("directory verifier accepts the policy-safe public surface", () => {
   const output = run(process.execPath, ["tooling/verify-plugin.mjs"]);
   assert.match(output, /verify-plugin: ok/u);
   assert.match(output, /loaded commands: 4/u);
-  assert.match(output, /loaded skills: 1/u);
+  assert.match(output, /loaded skills: 2/u);
 });
 
-test("npm artifact includes only the declared bounded retry runtime", () => {
+test("npm artifact includes only the declared retry and cross-review runtime", () => {
   const output = run("npm", [
     "pack",
     "--dry-run",
@@ -69,6 +69,7 @@ test("npm artifact includes only the declared bounded retry runtime", () => {
   for (const path of files) {
     if (["hooks/hooks.json", "scripts/attachment-outbox.mjs"].includes(path))
       continue;
+    if (path.startsWith("scripts/cross-review/")) continue;
     assert.doesNotMatch(path, /^(?:agents|hooks|lib|scripts|tests|tooling)\//u);
     assert.doesNotMatch(path, /\.(?:js|mjs|cjs)$/u);
   }
@@ -120,7 +121,16 @@ test("GitHub tree remains compatible with the wizard's directory fetch", () => {
     walk(resolve(root, "scripts")).map((file) =>
       relative(resolve(root, "scripts"), file),
     ),
-    [".gitkeep", "attachment-outbox.mjs"],
+    [
+      ".gitkeep",
+      "attachment-outbox.mjs",
+      "cross-review/NOTICES.md",
+      "cross-review/cli.mjs",
+      "cross-review/pair.mjs",
+      "cross-review/paths.mjs",
+      "cross-review/redact.mjs",
+      "cross-review/secret-rules.json",
+    ],
   );
   assert.equal(existsSync(resolve(root, ".mcp.json")), true);
 });
@@ -162,7 +172,7 @@ test("loaded command and skill roots contain no hidden state or lease file", () 
     walk(resolve(root, "skills")).map((path) =>
       relative(resolve(root, "skills"), path),
     ),
-    ["orgx-setup/SKILL.md"],
+    ["cross-review/SKILL.md", "orgx-setup/SKILL.md"],
   );
 });
 
