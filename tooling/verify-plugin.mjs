@@ -373,7 +373,7 @@ assertSameMembers(
   ],
   "release capabilities",
 );
-const expectedDirectoryTools = [
+const originalProfileTools = [
   "orgx_get_agent_status",
   "orgx_get_initiative_progress",
   "orgx_get_operation_status",
@@ -383,24 +383,32 @@ const expectedDirectoryTools = [
   "orgx_search",
   "orgx_update_work",
 ];
+const freshConsentTools = [
+  "orgx_validate_initiative_plan",
+  "orgx_create_initiative_hierarchy",
+  "orgx_capture_decision",
+  "orgx_check_execution_readiness",
+  "orgx_estimate_agent_task",
+  "orgx_start_agent_task",
+];
 if (
   releaseManifest.mcp_contract?.profile !== "claude-code" ||
   releaseManifest.mcp_contract?.family !== "operation-v1"
 ) {
-  fail("release manifest must bind the current eight-operation profile");
+  fail("release manifest must bind the claude-code operation-v1 profile");
 }
 assertSameMembers(
   releaseManifest.mcp_tools ?? [],
-  expectedDirectoryTools,
-  "directory MCP tool catalog",
+  [...originalProfileTools, ...freshConsentTools],
+  "claude-code MCP tool catalog",
 );
 if (releaseManifest.mcp_tools.includes("orgx_bootstrap")) {
-  fail("directory MCP tool catalog must not include stateful orgx_bootstrap");
+  fail("claude-code MCP tool catalog must not include stateful orgx_bootstrap");
 }
 for (const toolName of commandToolContracts.values()) {
-  if (!releaseManifest.mcp_tools.includes(toolName)) {
+  if (!originalProfileTools.includes(toolName)) {
     fail(
-      `command tool is missing from directory MCP tool catalog: ${toolName}`,
+      `root command requires a tool outside the original profile: ${toolName}`,
     );
   }
 }
@@ -422,14 +430,23 @@ try {
 }
 
 const readme = readFileSync(resolve(root, "README.md"), "utf8");
-if (!readme.includes("closed-world profile exposes exactly eight OrgX tools")) {
-  fail("README must describe the exact eight-operation client profile");
-}
-for (const toolName of expectedDirectoryTools) {
-  if (!readme.includes(`- \`${toolName}\``)) {
-    fail(`README is missing directory tool ${toolName}`);
-  }
-}
+const [originalSection, consentSection] = readme
+  .split("## User-invoked workflows")[0]
+  .split("**Fresh OAuth consent**");
+if (!originalSection.includes("**Existing grants**") || !consentSection)
+  fail("README must distinguish existing grants from fresh OAuth consent");
+const listedTools = (section) =>
+  Array.from(section.matchAll(/^- `(orgx_[a-z_]+)`$/gmu), (match) => match[1]);
+assertSameMembers(
+  listedTools(originalSection),
+  originalProfileTools,
+  "README existing grants",
+);
+assertSameMembers(
+  listedTools(consentSection),
+  freshConsentTools,
+  "README fresh consent",
+);
 if (readme.includes("- `orgx_bootstrap`")) {
   fail("README must not advertise stateful orgx_bootstrap");
 }

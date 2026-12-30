@@ -2,7 +2,7 @@
 
 ## Source and identity
 
-- use version `0.1.17` for the explicit attachment outbox runtime change
+- use version `0.1.18` for opt-in cross-review alongside the attachment outbox
 - confirm the branch and exact release diff
 - confirm `package.json`, `package-lock.json`, `.claude-plugin/plugin.json`,
   `.claude-plugin/marketplace.json`, and `plugin.manifest.json` use the same
@@ -15,12 +15,18 @@
 
 - `.mcp.json` contains only the native-OAuth HTTPS endpoint
   `https://mcp.useorgx.com/mcp?profile=claude-code`
-- `plugin.manifest.json` lists exactly eight focused profile tools and does not list
+- `plugin.manifest.json` lists all 14 possible profile tools and excludes
   `orgx_bootstrap`
-- the release manifest fingerprint binds the eight existing operations and
+- the release manifest fingerprint binds the full tool inventory and
   `mcp_contract` to `claude-code`
-- deploy the matching server profile before releasing this client change; confirm
-  authenticated discovery with write grants exposes exactly eight operations
+- deploy the matching server profile before releasing this client change
+- confirm existing grants keep up to eight operations after token refresh
+  and cannot call the six additional operations
+- verify fresh OAuth consent and full grants expose all 14 operations, with
+  no new scopes. Verify narrower scopes filter discovery and execution
+- verify reauthentication, root commands and hooks never start OrgX
+  agents. Require explicit confirmation of the task, estimate,
+  spending limit and outside actions before any paid test run
 - prove a Read grant hides updates and an authorized output attachment enters
   review without completing or approving work; retry its exact key/payload
 - `commands/` contains only user-invoked OrgX status/setup/output workflows
@@ -29,17 +35,19 @@
   `/orgx-claude-code-plugin:orgx-status`,
   `/orgx-claude-code-plugin:orgx-operator-chronicle`, and
   `/orgx-claude-code-plugin:orgx-attach-output`
-- `skills/` contains only static, human-readable setup guidance
-- the only lifecycle hook is `Stop`, invoking the dependency-free
-  `scripts/attachment-outbox.mjs` helper with a bounded timeout
+- `skills/` contains only setup and cross-review guidance
+- `Stop` invokes the bounded attachment helper. Both `UserPromptSubmit` and
+  `Stop` support opt-in cross-review. Verify it is disabled by default,
+  respects the repository setting and sends no review data to OrgX
 - no subagent profile is present
-- packaged executable code is limited to that outbox helper; no sidecar,
+- packaged executable code is limited to that outbox helper and the
+  cross-review scripts. No sidecar,
   dispatch, attention, telemetry, transcript, skill-sync or agent-sync runtime
   is packaged
 - no MCP header, token, API key, password, cookie, or OAuth code is embedded
 - standard hosted OrgX MCP usage may be recorded, but the installed plugin adds
-  no local telemetry or background reporting
-- `plugin.manifest.json` matches the revised session-security contract:
+  no local telemetry or background reporting to OrgX
+- `plugin.manifest.json` matches the attachment session-security contract:
   current-response-only authority, no CWD access or aliases, remote expiry
   enforcement, and explicit session-bound attachment request storage under
   `~/.config/useorgx/claude-code/attachment-outbox`
@@ -122,10 +130,10 @@ CLAUDE_CONFIG_DIR="$plugin_smoke_root/config" \
 ```
 
 Installation is not authentication. Open `/mcp` and verify native OAuth and the
-connected state separately. After authentication, verify the server advertises
-exactly the eight operations in `plugin.manifest.json` with the requested
-grants, and exercise each operation with seeded reviewer data. Keep deletion,
-approval and completion outside this profile.
+connected state separately. Compare authenticated discovery with the
+permitted subset of `plugin.manifest.json` for each grant. Use seeded reviewer
+data to exercise the operations. Keep work deletion, approval and completion
+outside this profile.
 
 ## OrgX wizard compatibility
 
@@ -142,7 +150,7 @@ scripts
 skills
 ```
 
-`hooks/` and `scripts/` now carry the bounded attachment outbox runtime;
+`hooks/` and `scripts/` carry the attachment outbox and opt-in cross-review.
 `agents/` and `lib/` retain compatibility placeholders. A wizard refresh must
 copy the exact new runtime while removing legacy installed files. Validate the
 released wizard in an isolated home directory:
@@ -159,9 +167,10 @@ Then inspect the managed Claude plugin cache and prove:
 
 - `.mcp.json` exists and contains the `claude-code` endpoint
 - only `.gitkeep` exists in `agents/` and `lib/`
-- the only configured lifecycle event is `Stop`
-- the hook points to the installed `scripts/attachment-outbox.mjs`
-- the four commands and one setup skill exist
+- the configured events are `Stop` and `UserPromptSubmit`
+- the hooks point to the installed `scripts/attachment-outbox.mjs` and
+  `scripts/cross-review/cli.mjs`
+- the four commands, setup skill and cross-review skill exist
 - no legacy installed file survives the sync
 
 As of the 0.1.12 source preparation, wizard `0.1.52` still omitted `.mcp.json`
@@ -171,8 +180,8 @@ smoke before claiming wizard compatibility.
 ## Directory release
 
 - complete `docs/anthropic-plugin-directory-submission.md`
-- request a new review for 0.1.17's hook and private local outbox; do not inherit
-  approval or publication evidence from the earlier stateless package
+- request a new review for 0.1.18's opt-in cross-review, private outbox and
+  MCP access changes. Verify approval and publication separately
 - merge reviewed source before submission
 - submit through one official portal only
 - retain submission, review, approval, publication, and verification receipts
